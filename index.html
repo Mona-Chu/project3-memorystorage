@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A hall of nine frozen fridges from Memory Storage: five decades of everyday life in China, three kinds of work, and one for you.">
+<title>Memory Storage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+/* Layout: a white museum hall, five fridges standing on one floor line at 1:9 scale like the books; each opens into a page-turning book. */
+:root{
+  --paper:#ffffff;      /* pages and hall */
+  --ink:#1d1b18;        /* body text */
+  --mute:#6f695f;       /* labels */
+  --rule:#d6d1c8;       /* hairlines */
+  --floor:#efede8;      /* the floor of the hall */
+  --frost:#dfe8ee;      /* ice */
+  --cold:#6f8c9d;       /* thaw progress */
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --zh:"Noto Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cold);outline-offset:3px}
+.lab{font-family:var(--serif);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.zh{font-family:var(--zh)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- top bar ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.top .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tbtn{background:none;border:1px solid var(--rule);padding:6px 12px;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.tbtn:hover{border-color:var(--ink)}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- title plate ---------- */
+.plate{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(220px,280px);gap:clamp(20px,4vw,56px);padding-block:clamp(36px,6vw,80px) 28px;align-items:end}
+.plate .vzh{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--zh);font-weight:700;font-size:clamp(52px,9vw,112px);line-height:.98;letter-spacing:.02em}
+.plate h1{font-size:clamp(40px,7.4vw,104px);font-weight:400;line-height:.95;letter-spacing:-.025em;margin:0 0 .28em}
+.plate h1 i{font-style:italic;font-weight:300}
+.plate .lede{font-size:clamp(17px,1.6vw,21px);line-height:1.45;max-width:34em;margin:0 0 28px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);max-width:900px}
+.spec div{padding:10px 16px 0 0;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--rule);margin-right:16px}
+.spec div:last-child{border-right:0}
+.spec b{white-space:nowrap;font-weight:300;font-size:clamp(19px,2.1vw,30px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.index{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);align-self:end}
+.index li{border-bottom:1px solid var(--rule)}
+.index a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:9px 0;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.25}
+.index a:hover .t{text-decoration:underline;text-underline-offset:3px}
+.index .n,.index .y{font-size:10px;letter-spacing:.12em;color:var(--mute)}
+.index .z{font-family:var(--zh);font-weight:600;font-size:12px;display:block;margin-top:2px}
+.firsthint{display:flex;align-items:center;gap:14px;padding-block:28px 0;flex-wrap:wrap}
+.firsthint .stroke{position:relative;width:64px;height:14px;overflow:hidden;flex:none}
+.firsthint .stroke::before{content:"";position:absolute;left:0;top:6px;height:2px;width:100%;background:var(--cold);transform-origin:left;animation:wipe 2.4s ease-in-out infinite}
+@keyframes wipe{0%{transform:scaleX(0)}55%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.firsthint.done{opacity:.0;transition:opacity .8s}
+.called .fr{outline:2px solid var(--cold);outline-offset:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;z-index:40;font-size:11px;letter-spacing:.14em;text-transform:uppercase;max-width:calc(100% - 32px);text-align:center}
+.dim{position:absolute;left:-15px;top:0;bottom:0;width:9px;border-top:1px solid var(--mute);border-bottom:1px solid var(--mute);pointer-events:none}
+.dim::before{content:"";position:absolute;left:4px;top:0;bottom:0;border-left:1px solid var(--mute)}
+.dim span{position:absolute;left:-4px;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font-size:9px;letter-spacing:.12em;color:var(--mute);background:var(--paper);padding:2px 4px;white-space:nowrap}
+.visitors{padding-block:64px 0}
+.vhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:end;max-width:1080px;padding-bottom:8px}
+.vhead h2{font-size:clamp(26px,3vw,36px);font-weight:400;margin:6px 0 0;line-height:1.1}
+.vhead p{margin:0;max-width:36em}
+.ex .tagx{position:absolute;top:20px;left:24px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.colo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-block:48px 28px;border-top:1px solid var(--ink);margin-top:72px}
+.colo h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--mute);margin:0 0 10px}
+.colo p{margin:0 0 10px;font-size:14px;line-height:1.5;max-width:30em}
+/* ---------- display: one open fridge, objects on its shelves ---------- */
+.disp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);flex:1;min-height:0}
+.dstage{display:flex;align-items:center;justify-content:center;perspective:1800px;padding:24px;min-height:0}
+.dfr{position:relative;flex:none}
+.dint{position:absolute;inset:0;background:#d9d6ce;border-radius:1.2%/0.6%;overflow:hidden;box-shadow:inset 0 0 0 6px #ebe8e1, inset 0 0 40px rgba(0,0,0,.18)}
+.comp{position:absolute;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 14px 22px -14px rgba(0,0,0,.25)}
+.comp.fz{background:linear-gradient(#eef4f7,#dbe6ec)}
+.comp.ch{background:linear-gradient(#fbfaf7,#efede7)}
+.shelf{position:absolute;left:4%;right:4%;height:1.2%;background:linear-gradient(rgba(255,255,255,.9),rgba(170,190,200,.55));box-shadow:0 3px 4px rgba(0,0,0,.12)}
+.dlight{position:absolute;left:30%;right:30%;top:1.2%;height:.8%;background:#fffbe6;border-radius:4px;box-shadow:0 0 18px 6px rgba(255,248,214,.8);opacity:0;transition:opacity .6s .6s}
+.disp.open .dlight{opacity:1}
+.ddoor{position:absolute;inset:0;transform-origin:100% 50%;transition:transform 1.2s cubic-bezier(.45,.05,.2,1);transform-style:preserve-3d;z-index:5;cursor:pointer}
+.disp.open .ddoor{transform:rotateY(104deg);pointer-events:none}
+.ddoor .hintd{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:5px 9px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.obj{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));padding:3% ;background:#fff;border:0;box-shadow:0 3px 8px rgba(0,0,0,.22);cursor:pointer;transition:transform .25s, box-shadow .25s;z-index:2}
+.obj img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e4e1da}
+.obj .num{position:absolute;top:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:.04em;display:flex;align-items:center;justify-content:center}
+.obj:hover,.obj.on{transform:translate(-50%,-50%) rotate(0deg) scale(1.08);box-shadow:0 8px 18px rgba(0,0,0,.3);z-index:3}
+.dpanel{overflow-y:auto;background:var(--paper);border-left:1px solid var(--rule);padding-block:28px 40px;display:flex;flex-direction:column;gap:18px}
+.dpanel h2{font-size:clamp(26px,3vw,38px);font-weight:400;margin:0;line-height:1.08;letter-spacing:-.01em}
+.dpanel .dz{font-family:var(--zh);font-weight:600;font-size:20px}
+.dpanel .din{margin:0;font-style:italic;font-size:16px;max-width:30em}
+.dlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.dlist li{border-bottom:1px solid var(--rule)}
+.dlist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 10px;padding:12px 0;width:100%;cursor:pointer}
+.dlist button:focus-visible{outline:2px solid var(--cold)}
+.dlist .n{font-size:11px;letter-spacing:.12em;color:var(--mute);padding-top:3px}
+.dlist .t{font-size:17px}
+.dlist .t i{font-style:normal;font-family:var(--zh);font-weight:600;font-size:13px;margin-left:8px;color:var(--mute)}
+.dlist .d{grid-column:2;font-size:14px;color:var(--ink);display:none}
+.dlist .c{grid-column:2;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:none}
+.dlist li.on .d,.dlist li.on .c{display:block}
+.dlist li.on .t{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){ .disp{grid-template-columns:1fr;grid-template-rows:minmax(320px,58vh) auto;overflow-y:auto} .dpanel{border-left:0;border-top:1px solid var(--rule);overflow:visible} }
+/* ---------- intro ---------- */
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start;padding-block:48px 28px;max-width:980px}
+.intro .vzh{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--zh);font-weight:600;font-size:56px;line-height:1;letter-spacing:.04em}
+.intro h1{font-size:44px;font-weight:400;line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
+.intro p{margin:0 0 12px;max-width:34em;font-size:17px}
+.intro .how{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.intro .how span{display:flex;gap:8px;align-items:baseline}
+.intro .how b{font-weight:400;color:var(--ink)}
+
+/* ---------- hall ---------- */
+.hall{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.hall{overflow:visible}
+.gridhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px 10px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.ex{display:flex;flex-direction:column;align-items:center;position:relative;padding:52px 24px 22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transition:background .3s}
+.ex:hover{background:#faf9f6}
+.ex::after{content:"";position:absolute;left:24px;right:24px;bottom:calc(var(--cardh,176px) + 22px);height:1px;background:var(--ink);opacity:.6}
+.ex .card{align-self:stretch;max-width:none}
+.fr{position:relative;background:#e9e6df;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 30px -24px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity 1.6s ease,filter 1.6s ease}
+.fr canvas:active{cursor:grabbing}
+.fr.thawed canvas{opacity:0;filter:blur(6px);pointer-events:none}
+.fr .hint{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);pointer-events:none;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#4d6170;background:rgba(255,255,255,.55);padding:4px 7px;white-space:nowrap;transition:opacity .6s}
+.fr.touched .hint,.fr.thawed .hint{opacity:0}
+.fr .open{position:absolute;inset:0;background:none;border:0;cursor:pointer;display:none}
+.fr.thawed .open{display:block}
+.fr.thawed:hover{box-shadow:0 1px 0 rgba(0,0,0,.04),0 26px 40px -24px rgba(0,0,0,.55)}
+.floor{height:1px;background:var(--ink);opacity:.8}
+.floorband{height:28px;background:linear-gradient(var(--floor),var(--paper))}
+.card{padding-top:22px;height:var(--cardh,176px);box-sizing:border-box;display:flex;flex-direction:column;gap:3px;width:100%;min-width:118px;max-width:190px}
+.card>*{flex-shrink:0}
+.card .no{display:flex;justify-content:space-between;gap:8px}
+.card .cz{font-family:var(--zh);font-weight:600;font-size:17px;line-height:1.3;margin-top:6px}
+.card .ct{font-size:14px;line-height:1.3;margin-bottom:6px}
+.bar{height:2px;background:var(--rule);position:relative;margin-top:4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--cold);width:0;transition:width .25s}
+.state{margin-top:6px;min-height:28px}
+.state button{background:var(--ink);color:var(--paper);border:0;padding:6px 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.yours .fr{background:var(--paper);border:1px dashed var(--mute);box-shadow:none;display:flex;align-items:center;justify-content:center}
+.yours .fr .empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:10px}
+.yours .fr .empty .vzh{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--zh);font-weight:600;font-size:20px;letter-spacing:.08em}
+.yours.stored .fr{border:0;background:none}
+.place{background:none;border:1px solid var(--ink);padding:7px 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.place:hover{background:var(--ink);color:var(--paper)}
+.scrollhint{display:none}
+
+/* ---------- the door (app) ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;padding-block:64px 0;max-width:1080px;margin-top:40px}
+.app h2{font-size:28px;font-weight:400;line-height:1.15;margin:8px 0 0}
+.app p{margin:0 0 12px;max-width:36em}
+.app .soon{display:inline-flex;gap:10px;align-items:center;margin-top:8px;border:1px solid var(--rule);padding:8px 12px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px 40px;border-top:1px solid var(--rule)}
+
+/* ---------- reader (the book) ---------- */
+.overlay{position:fixed;inset:0;z-index:50;background:#f3f2ee;display:flex;flex-direction:column}
+.overlay[hidden]{display:none!important}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px}
+.rbar.bottom{padding-block:12px calc(14px + env(safe-area-inset-bottom,0px))}
+.rbar .mid{flex:1;text-align:center}
+.stage{flex:1;position:relative;overflow:hidden;perspective:2600px;perspective-origin:50% 50%}
+.book{position:absolute;left:0;top:50%;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
+.leaf{position:absolute;top:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.2,1);cursor:pointer}
+.leaf.first{transition-duration:1.5s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff}
+.face.back{transform:rotateY(180deg)}
+.base{position:absolute;top:0;overflow:hidden;background:#fff;transform:translateZ(-1px)}
+.shade .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 12%)}
+.leaf .face{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+
+/* pages: every size is in book points via --pt (px per pt), so the web page is the printed page enlarged */
+.pg{position:absolute;inset:0;font-family:var(--serif);font-size:calc(var(--pt) * 8.5);line-height:1.4;color:var(--ink);padding:2.82em 1.65em 2.82em 2.12em;display:flex;flex-direction:column;hyphens:auto;-webkit-hyphens:auto}
+.pg.ir{padding:2.82em 2.12em 2.82em 1.65em}
+.pg .hd{display:flex;justify-content:space-between;gap:1em;font-size:.765em;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:1.6em;line-height:1.3}
+.pg .ft{margin-top:auto;display:flex;justify-content:space-between;font-size:.765em;letter-spacing:.12em;color:var(--mute);padding-top:1em;text-transform:uppercase}
+.pg h2{font-size:1.882em;font-weight:400;line-height:1.12;margin:0 0 .45em;text-wrap:balance;hyphens:manual}
+.pg h3{font-size:1.06em;font-weight:400;font-style:italic;line-height:1.35;margin:0 0 1.1em;color:var(--ink)}
+.pg p{margin:0 0 .7em;text-align:justify;text-align-last:left}
+.pg .l{font-size:.765em;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);line-height:1.35}
+.pg .rule{border-top:.06em solid var(--ink);opacity:.55;margin:.6em 0}
+.pg .it{font-style:italic}
+.pg .zn{font-family:var(--zh);font-weight:600;font-size:1.06em;margin:-.2em 0 1em}
+.pg figure{margin:0;display:flex;flex-direction:column;gap:.6em;min-height:0}
+.pg figure img{width:100%;object-fit:cover;display:block;min-height:0}
+.pg figcaption{font-size:.765em;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.35}
+.pg .cap{font-style:italic;font-size:1em;line-height:1.35;margin:0 0 1em}
+.pg .legend{display:grid;grid-template-columns:1fr 1fr;gap:.5em 1em;font-size:.765em;letter-spacing:.08em;text-transform:uppercase;margin-top:.9em;line-height:1.3}
+.pg .legend.one{grid-template-columns:1fr}
+.pg .legend div{display:grid;grid-template-columns:1.4em 1fr}
+.pg .toc{list-style:none;padding:0;margin:.4em 0 0;font-size:.765em;letter-spacing:.1em;text-transform:uppercase}
+.pg .toc li{border-top:.08em solid var(--rule);padding:.45em 0}
+.pg .tl{display:grid;grid-template-columns:3.4em 1fr;gap:.2em .4em;border-top:.06em solid var(--ink);padding:.5em 0 .55em}
+.pg .tl b{font-weight:400;font-size:1.2em;line-height:1.1}
+.pg .did{display:grid;grid-template-columns:2em 1fr;border-top:.08em solid var(--rule);padding:.45em 0}
+.pg .did span:first-child{font-size:.765em;letter-spacing:.1em;color:var(--mute);padding-top:.25em}
+.pg .vz{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--zh);font-weight:600;line-height:1;letter-spacing:.04em}
+.pg .big{font-size:3.6em}
+.pg .numr{font-size:1.9em;font-weight:300;color:var(--ink);line-height:1}
+.pg .quote{font-style:italic;color:var(--mute);border-top:.06em solid var(--ink);padding-top:.6em;margin-top:auto}
+.pg .end{font-style:italic;font-size:1.7em;line-height:1.28;margin-bottom:.6em;hyphens:manual}
+.pg.cover{padding:0;background:#efe8dc}
+.pg.cover .papr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg.cover .in{position:absolute;inset:0;padding:2.6em 1.8em 2.4em;display:flex;flex-direction:column}
+.pg.cover .cz{font-family:var(--zh);font-weight:700;writing-mode:vertical-rl;text-orientation:upright;line-height:1;font-size:4.3em;letter-spacing:.02em}
+.pg.cover .dec{font-weight:700;line-height:1;margin-top:.28em;letter-spacing:-.01em}
+.pg.cover .ph{position:absolute;object-fit:cover}
+.pg.full{padding:0}
+.pg.full>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg.backc{padding:0;background:#efe8dc}
+.pg.backc .papr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg.backc .in{position:absolute;inset:0;padding:2.6em 2em;display:flex;flex-direction:column;justify-content:flex-end;gap:.6em}
+.bc{display:flex;gap:.12em;height:2.2em;align-items:stretch}
+.bc i{background:var(--ink);display:block}
+.clip{position:absolute;inset:0;overflow:hidden}
+.clip>.full2{position:absolute;top:0;height:100%}
+.lbox{position:absolute;background:rgba(244,240,232,.94);padding:.9em .8em;display:flex;flex-direction:column;align-items:center}
+.reader-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);pointer-events:none;transition:opacity .6s;background:rgba(255,255,255,.8);padding:4px 8px}
+
+/* ---------- builder ---------- */
+.bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:0;flex:1;min-height:0}
+.bld .preview{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;background:#f3f2ee}
+.bld .panel{overflow-y:auto;background:var(--paper);border-left:1px solid var(--rule);padding-block:22px 40px;display:flex;flex-direction:column;gap:26px}
+.bld h3{font-size:22px;font-weight:400;margin:4px 0 0;line-height:1.2}
+.bld .grp{display:flex;flex-direction:column;gap:10px}
+.bld .grp p{margin:0;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:var(--paper);padding:6px 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.sw{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.15);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.fld input,.fld textarea{font:inherit;font-size:15px;border:0;border-bottom:1px solid var(--rule);padding:6px 0;background:transparent;color:var(--ink);border-radius:0}
+.fld textarea{resize:vertical;min-height:70px;border:1px solid var(--rule);padding:8px}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.thing{border-top:1px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.thing .tr{display:flex;justify-content:space-between;align-items:center}
+.thing img{width:84px;height:64px;object-fit:cover;background:#eee}
+.lnk{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px;color:var(--mute)}
+.primary{background:var(--ink);color:var(--paper);border:0;padding:12px 16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.primary:disabled{opacity:.35;cursor:not-allowed}
+.file{position:relative;overflow:hidden;display:inline-block}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* the drawn fridge (your fridge) */
+.mf{position:relative;border-radius:.6%/0.3%;overflow:hidden}
+.mf .door{position:absolute;border:0;margin:0;padding:0;max-width:none;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.mf .hdl{position:absolute;background:rgba(0,0,0,.28);border-radius:2px}
+.mf .sheen{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.22),rgba(255,255,255,0) 35%,rgba(255,255,255,.08) 60%,rgba(0,0,0,.06));pointer-events:none}
+.mag{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));cursor:grab;touch-action:none;user-select:none}
+.mag.ph{background:#fff;padding:3%;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.mag.ph img{display:block;width:100%;height:auto;pointer-events:none}
+.mag.note{background:#fbf3b8;color:#2a2620;font-family:var(--serif);padding:6% 6%;box-shadow:0 2px 4px rgba(0,0,0,.2);line-height:1.25;overflow-wrap:anywhere}
+.mag.dot{border-radius:50%;box-shadow:inset -2px -3px 4px rgba(0,0,0,.25),0 2px 3px rgba(0,0,0,.25)}
+.mag.tag{background:#fff;color:var(--ink);font-family:var(--serif);letter-spacing:.12em;text-transform:uppercase;padding:3% 5%;box-shadow:0 1px 3px rgba(0,0,0,.25);white-space:nowrap}
+.mag.sel{outline:1px dashed #000;outline-offset:2px}
+.mag .x{position:absolute;top:-10px;right:-10px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;border:0;font-size:12px;line-height:20px;padding:0;cursor:pointer;display:none}
+.mag.sel .x{display:block}
+
+@media (max-width:760px){
+  .spec{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+  .plate{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .index{grid-column:1 / -1}
+  .spec div:nth-child(2){border-right:0}
+  .vhead,.colo{grid-template-columns:1fr;gap:14px}
+  .intro{grid-template-columns:auto minmax(0,1fr);gap:16px;padding-block:28px 12px}
+  .intro .vzh{font-size:38px}
+  .intro h1{font-size:32px}
+  .intro p{font-size:16px}
+  .ex{padding:44px 16px 18px}
+  .ex::after{left:16px;right:16px;bottom:calc(var(--cardh,176px) + 18px)}
+  .app{grid-template-columns:1fr;gap:16px;padding-block:48px 28px;margin-top:48px}
+  .bld{grid-template-columns:1fr;grid-template-rows:minmax(300px,48vh) auto;overflow-y:auto}
+  .bld .panel{border-left:0;border-top:1px solid var(--rule);overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){
+  .leaf,.book,.fr canvas{transition-duration:.01s!important}
+}
+</style>
+
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="lab">Memory Storage · <span class="zh">冷藏记忆</span> · A hall of fridges</div>
+  <div class="acts">
+    <button class="tbtn" id="soundBtn" aria-pressed="false">Sound off</button>
+    <button class="tbtn" id="yoursBtn">Your fridge</button>
+  </div>
+</header>
+
+<main>
+  <section class="plate wrap">
+    <div class="vzh" aria-hidden="true">冷藏记忆</div>
+    <div>
+      <div class="lab" style="margin-bottom:14px">A hall of fridges · Everyday life in China</div>
+      <h1>Memory<br><i>Storage</i></h1>
+      <p class="lede">Nine fridges in one hall: five decades of everyday life in China, three kinds of work that keep a city going, and one left empty for you. Wipe off the frost, listen, and open the door. The older the fridge, the thicker the ice.</p>
+      <div class="spec">
+        <div><span class="lab">Volumes</span><b>05</b></div>
+        <div><span class="lab">Years</span><b>1980–2026</b></div>
+        <div><span class="lab">Scale</span><b>1:9</b></div>
+        <div><span class="lab">Keep frozen</span><b>−18°C</b></div>
+      </div>
+    </div>
+    <ol class="index" aria-label="The five volumes">
+      <li><a href="#1980s"><span class="n">01</span><span><span class="t">The Fridge in the Living Room</span><span class="z">八十年代</span></span><span class="y">1980s</span></a></li>
+      <li><a href="#1990s"><span class="n">02</span><span><span class="t">Jumping into the Sea</span><span class="z">九十年代</span></span><span class="y">1990s</span></a></li>
+      <li><a href="#2000s"><span class="n">03</span><span><span class="t">The World Comes In</span><span class="z">零零年代</span></span><span class="y">2000s</span></a></li>
+      <li><a href="#2010s"><span class="n">04</span><span><span class="t">Everything Delivered</span><span class="z">一零年代</span></span><span class="y">2010s</span></a></li>
+      <li><a href="#2020s"><span class="n">05</span><span><span class="t">Sealed and Shipped</span><span class="z">二零年代</span></span><span class="y">2020s</span></a></li>
+    </ol>
+  </section>
+
+  <div class="firsthint wrap lab" id="firstHint"><span class="stroke" aria-hidden="true"></span>First time here? Drag across a fridge to wipe off the frost. Enter works too.</div>
+
+  <section class="hall wrap" id="hall" aria-label="The hall: nine fridges">
+    <div class="gridhead">
+      <span class="lab">01–05 · Five decades</span><span class="lab">P1–P3 · Three kinds of work · composites</span><span class="lab">06 · Yours</span>
+    </div>
+    <div class="row" id="row"></div>
+  </section>
+
+  <section class="app wrap" aria-labelledby="doorh">
+    <div>
+      <div class="lab">The surface · 冷藏 · 4°C</div>
+      <h2 id="doorh">Magnets <span class="zh">冰箱贴</span></h2>
+    </div>
+    <div>
+      <p>This hall is the inside of the fridge: long-term memory, frozen and kept. The surface lives on your phone. Magnets is a fridge door for the short term: a note, a photo, a list or a sticker, held up for now.</p>
+      <p>Tap anything on the door to change it, or add something new.</p>
+      <div class="soon lab">Magnets app · in progress · 2026</div>
+    </div>
+  </section>
+
+  <section class="colo wrap" aria-label="Colophon">
+    <div><h3>Memory Storage · <span class="zh">冷藏记忆</span></h3>
+      <p>Memory Storage breaks the refrigerator into its two functions, keeping cold and freezing, and uses the freezer’s power to stop time to preserve everyday stories of China from the 1980s to the 2020s.</p>
+      <p>Five printed zines, this hall, and Magnets, an app for the door.</p></div>
+    <div><h3>Colophon</h3>
+      <p>Type: IBM Plex Serif and Noto Serif SC, as in the printed books. Every fridge stands at 1:9, the scale of its zine. Volumes 01–03 open from the right like the right-bound books; 04–05 open from the centre like the door books.</p>
+      <p>Direct links to each fridge: #1980s, #1990s, #2000s, #2010s, #2020s, printed as QR codes on the back covers.</p></div>
+    <div><h3>Credits</h3>
+      <p>Design, writing and research: Bowen Chu. Core 3 Studio, Parsons School of Design, 2026. Critic: Erik Freer.</p>
+      <p>Photographs are credited image by image in the colophon of each book. Photographs in the three work fridges are from Wikimedia Commons, credited on each page.</p></div>
+  </section>
+  <footer class="foot wrap">
+    <span class="lab">Bowen Chu · Core 3 Studio · Parsons · 2026</span>
+    <span class="lab">Keep frozen · −18°C</span>
+  </footer>
+</main>
+
+<!-- the book -->
+<div class="overlay" id="reader" hidden role="dialog" aria-modal="true" aria-label="Open fridge">
+  <div class="rbar wrap">
+    <span class="lab" id="rTitle"></span>
+    <button class="tbtn" id="rClose">Close the door ✕</button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="book" id="book"></div>
+    <div class="reader-hint lab" id="rHint">Click the door to open it · arrow keys turn the pages</div>
+  </div>
+  <div class="rbar bottom wrap">
+    <button class="tbtn" id="rPrev">‹ Back</button>
+    <span class="mid lab" id="rPos"></span>
+    <button class="tbtn" id="rNext">Next ›</button>
+  </div>
+</div>
+
+<!-- display: a work fridge, opened like a museum case -->
+<div class="overlay" id="display" hidden role="dialog" aria-modal="true" aria-label="Open fridge">
+  <div class="rbar wrap" style="border-bottom:1px solid var(--rule);background:var(--paper)">
+    <span class="lab" id="dTitle"></span>
+    <button class="tbtn" id="dClose">Close the door ✕</button>
+  </div>
+  <div class="disp" id="disp">
+    <div class="dstage" id="dStage"></div>
+    <div class="dpanel wrap" id="dPanel"></div>
+  </div>
+</div>
+
+<!-- your fridge -->
+<div class="overlay" id="builder" hidden role="dialog" aria-modal="true" aria-label="Store your own fridge">
+  <div class="rbar wrap" style="border-bottom:1px solid var(--rule);background:var(--paper)">
+    <span class="lab">No. 06 · 2026 · <span class="zh">你的冰箱</span></span>
+    <button class="tbtn" id="bClose">Close ✕</button>
+  </div>
+  <div class="bld">
+    <div class="preview" id="bPrev"></div>
+    <div class="panel wrap">
+      <div>
+        <div class="lab">Store your own</div>
+        <h3>Build a fridge, fill it, freeze it.</h3>
+      </div>
+      <div class="grp">
+        <div class="lab">01 · Shape</div>
+        <div class="chips" id="bShape"></div>
+      </div>
+      <div class="grp">
+        <div class="lab">02 · Colour</div>
+        <div class="chips" id="bColor"></div>
+      </div>
+      <div class="grp">
+        <div class="lab">03 · The surface · 冷藏 4°C</div>
+        <p>Short-term things for the door. Drag them anywhere; click one to remove it.</p>
+        <div class="chips">
+          <span class="chip file">Add a photo<input type="file" id="bAddPhoto" accept="image/*"></span>
+          <button class="chip" id="bAddNote">Add a note</button>
+          <button class="chip" id="bAddDot">Add a magnet</button>
+          <button class="chip" id="bAddTag">Add a date label</button>
+        </div>
+        <div class="fld"><label for="bNote">Note text</label><input id="bNote" maxlength="60" placeholder="Buy eggs. Call Mum on Sunday."></div>
+      </div>
+      <div class="grp">
+        <div class="lab">04 · Inside · 冷冻 −18°C</div>
+        <p>Up to three things you want to keep for a long time. Each becomes a page in your fridge.</p>
+        <div id="bThings" class="grp"></div>
+        <button class="chip" id="bAddThing" style="align-self:flex-start">Add a thing to keep</button>
+      </div>
+      <div class="grp">
+        <div class="lab">05 · Label</div>
+        <div class="fld"><label for="bName">Whose fridge is this?</label><input id="bName" maxlength="28" placeholder="Bowen"></div>
+      </div>
+      <div class="grp">
+        <button class="primary" id="bStore">Freeze it and place it in the hall</button>
+        <p id="bMsg">Saved in this browser only. Clearing your browser data removes it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= content: the five books ================= */
+const IMG = n => 'img/' + n + '.webp';
+
+const D = [
+{ k:'1980s', no:'01', vol:'VOL. 01 · 1980S', years:'1980–1989', zh:'八十年代', zhs:['八十','年代'], dec:'80s', title:'The Fridge in the Living Room',
+  w:2.40, h:5.90, kind:'single', start:1980, front:'fridge_1980s', film:'overlay_1980s', strength:.06, regrow:.006,
+  cover:{ photo:'80_cover', box:[.34,.1,.58,.8] },
+  pages:[
+    {t:'title', dek:'A luxury arrives, and goes where guests can see it.', intro:'Volume one opens in the decade the refrigerator arrived in Chinese homes: rare, expensive and put on display. Inside it were the first cold drinks, the first frozen treats, and the first idea that food could be kept for later.',
+     toc:['As imagined','As it was','Context','Timeline','01 The Lace Cover','02 The Ice Pop','03 Soda in a Glass Bottle','Empty']},
+    {t:'image', lab:'As imagined · 1980s', cap:'The same shelves, filled with the decade: the things people saved for, queued for, and showed off.', img:'80_filled', fit:'contain'},
+    {t:'image', lab:'As it was · 1980s', cap:'Mostly empty, mostly precious. A small freezer box at the top; everything else fits on two shelves.', img:'80_real',
+     legend:['Enamel bowls with lids','Jars of sauce and bean paste','Glass soda and vinegar bottles','Half a watermelon','Enamel bowl of leftovers']},
+    {t:'text', lab:'Context · 1980s', h:'The Fridge in the Living Room', ps:[
+      'In 1978 China decided to open its doors. By the early 1980s farmers could sell what they grew beyond their quota, small private stalls returned to city streets, and Shenzhen became a Special Economic Zone. Rice, oil and meat were still bought with ration coupons.',
+      'A family’s wish list changed too. The ‘three big things’ were no longer a bicycle, a sewing machine and a wristwatch, but a television, a washing machine and a refrigerator. The first fridges were often imported and hard to get. When one finally arrived it went into the living room, under a lace cover, where guests could see it.',
+      'People watched the first CCTV Spring Festival Gala, played Teresa Teng on cassette, and cheered when the shooter Xu Haifeng won China’s first Olympic gold medal in 1984.']},
+    {t:'timeline', lab:'Timeline · 1980s', ys:[['1978','Reform and Opening Up begins'],['1980','Shenzhen becomes a Special Economic Zone'],['1983','First CCTV Spring Festival Gala'],['1984','Xu Haifeng wins China’s first Olympic gold'],['1985','Zhang Ruimin smashes 76 faulty fridges in Qingdao'],['1988','A Qingdao two-door fridge wins the first national gold medal for quality']],
+     did:['Queued with ration coupons','Saved for a TV, a washing machine and a fridge','Watched the Spring Festival Gala together','Played Teresa Teng on cassette']},
+    {t:'photo', imgs:[['80_ctx','Evening television. The set and the fridge were often bought within a few years of each other.']]},
+    {t:'objp', n:'01', name:'The Lace Cover', year:'1983', img:'80_lace', kick:'The fridge was the most expensive thing in the room, so it was dressed like one.', q:'“This is ours, and we look after it.”'},
+    {t:'objt', n:'01', name:'The Lace Cover', zh:'冰箱盖布', year:'1983', ps:[
+      'When a fridge arrived in the 1980s it rarely went into the kitchen. Kitchens were small, often shared with the neighbours, and the fridge was too valuable to hide. It stood in the living room next to the television, and both wore the same white crocheted cover.',
+      'The lace kept off dust, but its real job was to say: this is ours, and we look after it. Purchase tickets for popular brands were scarce. A covered fridge was a small trophy.',
+      'In family photographs, a fridge sometimes stands in the background, its lace straightened for the camera. It was furniture, and it was proof.',
+      'The cover outlived its purpose. Long after fridges moved into kitchens, many grandparents still lay a cloth on top, with a vase or a radio sitting on it.']},
+    {t:'objp', n:'02', name:'The Ice Pop', year:'1985', img:'80_pops', kick:'Before the fridge, cold came on the back of a bicycle.', q:'“Opening the freezer too often was the first rule a parent made.”'},
+    {t:'objt', n:'02', name:'The Ice Pop', zh:'冰棍', year:'1985', ps:[
+      'Summer in the city meant a vendor with a white wooden box strapped to a bicycle, packed with ice pops and wrapped in a cotton quilt to keep them frozen. He knocked a block of wood on the lid and called out. An ice pop cost a few fen; a milk one cost more.',
+      'A home fridge changed the ritual. Children filled cups with sugar water, sometimes with mung beans, pushed in a chopstick and waited in front of the freezer door. Opening it too often was the first rule a parent made.',
+      'The ice pops were plain: water, sugar, a little colouring, sometimes red bean. The cold mattered most in July.',
+      'The quilt-wrapped box disappeared in the 1990s. The habit of freezing something sweet for later did not.']},
+    {t:'objp', n:'03', name:'Soda in a Glass Bottle', year:'1987', img:'80_soda', kick:'The first thing a new fridge made special was a drink.', q:'“The sound of the cap coming off became a sound of hospitality.”'},
+    {t:'objt', n:'03', name:'Soda in a Glass Bottle', zh:'玻璃瓶汽水', year:'1987', ps:[
+      'Local sodas came in heavy glass bottles with a deposit on each one. In Beijing the bottle might say Beijing Soda, 北京汽水, or Arctic Ocean, with a polar bear; other cities had their own brands. You drank at the counter, or carried the empties back.',
+      'A fridge meant cold soda at home for the first time. Bottles stood on the top shelf for guests, and the sound of the cap coming off became a sound of hospitality.',
+      'Many of these regional brands disappeared in the 1990s, when international soft drinks arrived. Some came back decades later, sold to a generation that remembered the bottle more than the taste.']},
+    {t:'photo', imgs:[['80_opener','Two-door, olive green, 1980s. Photograph: Xiaohongshu user 圆圆.']]},
+    {t:'photo', imgs:[['80_cover','A two-door fridge against the living-room wall, under lace, with flowers on top.']]},
+    {t:'end', line:'The lace came off eventually. The habit of looking after things did not.'},
+    {t:'image', lab:'Empty · 1980s', cap:'Before anything goes in: one freezer box on top, two shelves and two drawers below.', img:'80_empty', fit:'contain'},
+  ]},
+{ k:'1990s', no:'02', vol:'VOL. 02 · 1990S', years:'1990–1999', zh:'九十年代', zhs:['九十','年代'], dec:'90s', title:'Jumping into the Sea',
+  w:2.40, h:6.47, kind:'single', start:1990, front:'fridge_1990s', film:'overlay_1990s', strength:.085, regrow:.005,
+  cover:{ photo:'fridge_1990s', box:[.36,.1,.56,.8] },
+  pages:[
+    {t:'title', dek:'The market opens, and the freezer becomes a pantry.', intro:'Volume two follows the decade the market opened. Shopping replaced queuing, brands replaced coupons, and the fridge stopped being a luxury and became a cupboard for the week.',
+     toc:['As imagined','As it was','Context','Timeline','04 The Little Milk Bottle','05 Quick-Frozen Dumplings','Empty']},
+    {t:'image', lab:'As imagined · 1990s', cap:'The decade on ice: things you clipped on, plugged in, and kept for luck.', img:'90_filled', fit:'contain'},
+    {t:'image', lab:'As it was · 1990s', cap:'Bigger, fuller, a little chaotic: the fridge now stores the week, not just the treat.', img:'90_real',
+     legend:['Jars of sauce and salsa','Coffee creamer','Meat drawer','Box of canned drinks','Bottles lying on the shelf','Apple','Crisper drawers']},
+    {t:'text', lab:'Context · 1990s', h:'Jumping into the Sea', ps:[
+      'In 1992 Deng Xiaoping toured the south and urged the country to move faster toward a market economy. Many people ‘jumped into the sea’, 下海, leaving secure state jobs to start businesses. Grain coupons were phased out, and new supermarkets filled with brands instead of rations.',
+      'By the end of the decade the fridge was ordinary in city homes. Domestic makers such as Xinfei, Haier, Rongsheng and Meiling, the ‘four golden flowers’, competed on television; Xinfei’s slogan said its ads were good, but its fridges were better. At the same time, reform of state factories cost millions of workers their jobs.',
+      'Hong Kong returned in 1997 and Macau in 1999. Families clipped pagers to their belts, rented VCDs, and gathered around the TV for the same costume dramas.',
+      'Fridges grew taller, some with a water dispenser in the door, and the freezer filled with things bought, not made.']},
+    {t:'timeline', lab:'Timeline · 1990s', ys:[['1992','Deng Xiaoping’s southern tour'],['1993','Grain coupons phased out'],['1997','Hong Kong returns'],['1998','Yangtze River floods'],['1999','Macau returns; first National Day ‘Golden Week’']],
+     did:['Left state jobs to start businesses','Clipped pagers to their belts','Shopped in the first supermarkets','Sang karaoke with friends']},
+    {t:'photo', imgs:[['90_tv','CCTV evening news, watched by the whole family.']]},
+    {t:'objp', n:'04', name:'The Little Milk Bottle', year:'1997', img:'90_snacks', kick:'A small white bottle, a straw, and a whole generation of only children.', q:'“The taste of being looked after.”'},
+    {t:'objt', n:'04', name:'The Little Milk Bottle', zh:'AD钙奶', year:'1997', ps:[
+      'In the second half of the 1990s, small white plastic bottles of sweet calcium milk drink became a fixture of children’s lives. Packs of four went into the fridge door, and one came out for the walk to school.',
+      'It was sold as nutrition, and parents of the first one-child generation bought it as care. Children bought it for the taste, and for the trick of pushing the straw through the foil in one go.',
+      'The bottles were small enough for a school bag and cheap enough for every day. Grandparents kept a pack ready for visits. A drink became a way of saying you had been thought of.',
+      'For many people now in their thirties, it is the taste of being looked after. It is still on the shelf today, and still sold in fours.']},
+    {t:'objp', n:'05', name:'Quick-Frozen Dumplings', year:'1995', img:'90_dumplings', kick:'The freezer stopped being a treat and became a pantry.', q:'“A day of work, kept for the week ahead.”'},
+    {t:'objt', n:'05', name:'Quick-Frozen Dumplings', zh:'速冻饺子', year:'1995', ps:[
+      'Supermarkets spread through Chinese cities in the 1990s, and with them, freezer cabinets full of quick-frozen dumplings, buns and sweet rice balls. Brands that started in this decade made it possible to eat festival food on an ordinary Tuesday.',
+      'Homemade dumplings did not disappear; they moved into the freezer too. Families made hundreds before the New Year and froze them on trays, then poured them into bags.',
+      'Dumplings were folded in a line at the kitchen table: one person rolling wrappers, others filling and pinching. The number in the freezer was a measure of how ready a family felt.',
+      'The freezer was now where time was stored: a day of work, kept for the week ahead.']},
+    {t:'photo', imgs:[['90_street','A busy shopping street. Bicycles still outnumber cars, and every sign sells something new.']]},
+    {t:'photo', imgs:[['90_pager','A Motorola pager. A number on the screen meant: find a phone.'],['90_walkman','A cassette of pop hits and a Walkman, music that went wherever you went.']]},
+    {t:'end', line:'Everything could be bought now. Some things were still made by hand, and frozen for later.'},
+    {t:'image', lab:'Empty · 1990s', cap:'Before anything goes in: a taller freezer on top, three wire shelves and two crisper drawers.', img:'90_empty', fit:'contain'},
+  ]},
+{ k:'2000s', no:'03', vol:'VOL. 03 · 2000S', years:'2000–2009', zh:'零零年代', zhs:['零零','年代'], dec:'00s', title:'The World Comes In',
+  w:2.62, h:7.78, kind:'single', start:2000, front:'fridge_2000s', film:'overlay_2000s', strength:.14, regrow:.004,
+  cover:{ photo:'fridge_2000s', box:[.38,.1,.54,.8] },
+  pages:[
+    {t:'title', dek:'New flats, new brands, and a summer when the world came to Beijing.', intro:'Volume three covers the decade the world came in: new flats, new phones, new brands, and one summer when the whole country watched Beijing.',
+     toc:['As imagined','As it was','Context','Timeline','06 A Carton of Milk','07 The Travel Magnet','Empty']},
+    {t:'image', lab:'As imagined · 2000s', cap:'A decade of firsts: first phone, first car, first trip, first time the world watched.', img:'00_filled', fit:'contain'},
+    {t:'image', lab:'As it was · 2000s', cap:'Packaged and branded: almost everything now comes in a box with a logo.', img:'00_real',
+     legend:['Lao Gan Ma chili sauce','Soybean paste','Leftovers in a box','AD calcium milk','Bright yogurt','Mengniu and Yili milk','Half a watermelon','Two boxes of leftovers','Coke and Pepsi','Covered bowl of noodles','Shuanghui sausages','Napa cabbage','Apples and tomatoes']},
+    {t:'text', lab:'Context · 2000s', h:'The World Comes In', ps:[
+      'China joined the World Trade Organization in 2001, and the world’s brands came in while Chinese factories shipped out. Families bought their first flats and first cars. Fridges grew taller, gained a third door, and some wore red glass printed with flowers.',
+      'The decade had hard years. SARS emptied the streets in 2003. In May 2008 an earthquake in Wenchuan killed tens of thousands. That autumn, milk powder tainted with melamine sickened hundreds of thousands of babies and shook trust in food.',
+      'It also had moments the whole country shared: Yang Liwei in orbit in 2003, millions texting votes for Super Girl in 2005, and the opening ceremony of the Beijing Olympics on 8 August 2008.',
+      'In new flats with fitted kitchens, the fridge finally left the living room. It was chosen to match the cabinets, and its door began to fill with magnets, notes and photographs.']},
+    {t:'timeline', lab:'Timeline · 2000s', ys:[['2001','China joins the WTO'],['2003','SARS; first crewed spaceflight'],['2005','Super Girl talent show'],['2008','Wenchuan earthquake; Beijing Olympics'],['2008','Melamine milk scandal']],
+     did:['Bought their first flats and cars','Chatted on QQ in internet cafés','Texted votes for Super Girl','Travelled every Golden Week']},
+    {t:'photo', imgs:[['00_fuwa','The five Fuwa, mascots of the Beijing 2008 Olympics.']]},
+    {t:'objp', n:'06', name:'A Carton of Milk', year:'2005', img:'00_milk', kick:'In five years, milk went from a sign of a better life to a question of trust.', q:'“The carton was the same. The feeling had changed.”'},
+    {t:'objt', n:'06', name:'A Carton of Milk', zh:'牛奶', year:'2005', ps:[
+      'In the early 2000s, a daily glass of milk became part of how families imagined a healthier, more modern life. Dairy brands grew fast, and in 2005 a yogurt drink sponsored Super Girl, the talent show millions voted on by text.',
+      'Then, in 2008, infant formula tainted with melamine was found to have made hundreds of thousands of babies ill. Parents emptied their fridges and cupboards. Many began buying milk powder from abroad, a habit that lasted for years.',
+      'Milk came in cartons and pouches, plain and flavoured, from brands that advertised on every channel. A glass at breakfast was a small daily promise that the next generation would grow taller.',
+      'The milk carton in the door was the same. What families felt when they reached for it had changed.']},
+    {t:'objp', n:'07', name:'The Travel Magnet', year:'2006', img:'00_magnet', kick:'The fridge door became a map of everywhere the family had been.', q:'“A souvenir with a job.”'},
+    {t:'objt', n:'07', name:'The Travel Magnet', zh:'旅游冰箱贴', year:'2006', ps:[
+      'From 1999, the National Day holiday became a week-long ‘Golden Week’. Millions of families travelled at the same time, to the Great Wall, to West Lake, to the beaches of Hainan, and came home with a magnet.',
+      'The magnets were cheap and cheerful: a panda, a pagoda, a resin mountain, a row of glass domes with Beijing’s gates. On the fridge door they did what photo albums did in the living room.',
+      'Every magnet held a date and a crowd: a photo on a busy holiday, a queue at a ticket gate, a long train home. Together they turned the door into a family travel diary, written in resin.',
+      'They also held things up: bills, school notices, a child’s drawing. A travel magnet is a souvenir with a job.']},
+    {t:'photo', imgs:[['00_home','A 2000s living room: lace on the sofa, Olympic mascots on the shelf, the red-glass fridge by the kitchen door.']]},
+    {t:'photo', imgs:[['00_n70','A Nokia N70 on China Mobile, the phone of the decade’s end.']], narrow:true},
+    {t:'end', line:'The world came in, and the fridge door filled with the places we went to see it.'},
+    {t:'image', lab:'Empty · 2000s', cap:'Before anything goes in: the freezer moves to the bottom, three drawers deep.', img:'00_empty', fit:'contain'},
+  ]},
+{ k:'2010s', no:'04', vol:'VOL. 04 · 2010S', years:'2010–2019', zh:'一零年代', zhs:['一零','年代'], dec:'10s', title:'Everything Delivered',
+  w:3.63, h:7.78, kind:'double', seam:.5, start:2010, front:'fridge_2010s', film:'overlay_2010s', strength:.2, regrow:.003,
+  base:{img:'10_filled', lab:'As imagined · 2010s · the base of the book'},
+  views:[
+    {L:{t:'title', dek:'The phone runs daily life, and the fridge fills with takeout.', intro:'Volume four follows the decade the phone took over. Food, tickets and shopping arrived by app, and the fridge became a stop between the courier and the table.'},
+     C:{img:'10_empty', lab:'Empty · 2010s', cap:'Before anything goes in: French doors on top, two freezer drawers below.'},
+     R:{t:'toc', toc:['Empty','As it was','Context','Timeline','08 The Takeout Box','09 The Ticket Stub','As imagined']}},
+    {L:{t:'note', lab:'As it was · 2010s', h:'A real fridge', it:'Half-eaten and half-planned: delivery boxes, imported treats and beauty products by the eggs.'},
+     C:{img:'10_real', lab:'As it was · 2010s'},
+     R:{t:'legend', lab:'What is inside', legend:['Styrofoam takeout boxes','Foil-wrapped leftovers','Sauce cups','Bag of limes','Cake in plastic wrap','Orange juice carton','Drink cup with a straw']}},
+    {L:{t:'text', lab:'Context · 2010s', h:'Everything Delivered', ps:['WeChat launched in 2011. Within a few years, a phone could pay for breakfast, book a high-speed train, rent a bicycle and order dinner. The Beijing–Shanghai high-speed line opened the same year, and the November 11 shopping festival turned a joke holiday for single people into the biggest sales day in the world.']},
+     C:{img:'10_rider', lab:'A delivery rider waits outside a mall between orders.'},
+     R:{t:'text', ps:['Young people moved to big cities, rented small rooms, and often ate from delivery boxes. Fridges in family homes grew French doors and drawers; fridges in rented flats grew smaller and emptier.','In 2016 every couple was allowed two children. More students than ever left to study abroad, and museums, exhibitions and travel filled weekends and phone screens.','The fridge door stopped being the family noticeboard. Bills, schedules and photos moved into the phone, and the door kept what the phone could not: a ticket, a postcard, a receipt worth keeping.']}},
+    {L:{t:'timeline', lab:'Timeline · 2010s', ys:[['2009','First ‘Double 11’ shopping festival'],['2011','WeChat launches; Beijing–Shanghai high-speed rail'],['2014','Mobile payment spreads'],['2016','Universal two-child policy'],['2017','Shared bicycles everywhere']]},
+     C:{img:'10_ticket', lab:'A high-speed rail ticket, Zhengzhou East to Xiamen North, 2017.'},
+     R:{t:'did', lab:'What people did', did:['Paid for everything with a QR code','Ordered dinner by app','Shopped on Double 11','Took the high-speed train home']}},
+    {L:{t:'objt', n:'08', name:'The Takeout Box', zh:'外卖盒', year:'2015', kick:'Dinner arrived on an electric scooter, and the leftovers went into the fridge.', ps:['By the middle of the decade, food delivery apps had made it normal to order every meal. Riders in yellow and blue jackets crossed cities on electric scooters, and plastic boxes with snap lids piled up in fridges.']},
+     C:{img:'10_takeout', lab:'No. 08 · The takeout box · 2015'},
+     R:{t:'text', ps:['For young people working late in big cities, a fridge of takeout boxes was not laziness but a schedule. The kitchen in a rented room was often just a kettle and a fridge.','Each order came with a receipt stapled to the bag, a pair of disposable chopsticks and more plastic than the food needed. Worry about the waste grew. In the fridge, the boxes kept coming.','The boxes are a record of a way of living: alone, busy, and fed by strangers.'], q:'“Alone, busy, and fed by strangers.”'}},
+    {L:{t:'objt', n:'09', name:'The Ticket Stub', zh:'展览门票', year:'2018', kick:'The fridge door turned into a pinboard of everywhere worth going.', ps:['As incomes rose, weekends filled with exhibitions, concerts and trips abroad. Museums opened in every big city, and people queued for shows they would photograph and post the same afternoon.']},
+     C:{img:'10_postcards', lab:'No. 09 · The ticket stub · 2018'},
+     R:{t:'text', ps:['Museum shops sold postcards of ancient patterns redrawn in bright colour. They were bought to be posted, but most were never sent. They went straight onto the fridge, a souvenir of an afternoon.','The paper survived the post. Tickets, postcards, gallery cards and travel posters went up on the fridge door, held by small round magnets, until the steel disappeared.','The 1980s fridge showed what a family owned; this door shows where a person has been, and who they want to be.'], q:'“Not what a family owned, but who a person wants to be.”'}},
+    {L:{t:'end', line:'The fridge got bigger. The kitchen got smaller. The phone did the rest.'},
+     R:{t:'note', lab:'As imagined', h:'The decade, filed away', it:'Everything that arrived by app, by train, or by courier.'}},
+  ]},
+{ k:'2020s', no:'05', vol:'VOL. 05 · 2020S', years:'2020–2026', zh:'二零年代', zhs:['二零','年代'], dec:'20s', title:'Sealed and Shipped',
+  w:3.94, h:7.78, kind:'double', seam:.456, start:2020, front:'fridge_2020s', film:'overlay_2020s', strength:.32, regrow:.002,
+  base:{img:'20_filled', lab:'As imagined · 2020s · the base of the book'},
+  views:[
+    {L:{t:'title', dek:'Lockdowns fill the fridge; a suitcase carries home across the ocean.', intro:'Volume five covers the years the fridge became a measure of safety, and then a link across an ocean. Its contents were counted, shared, packed and flown.'},
+     C:{img:'20_empty', lab:'Empty · 2020s', cap:'Before anything goes in: freezer on the left, fridge on the right, side by side.'},
+     R:{t:'toc', toc:['Empty','As it was','Context','Timeline','10 Group-Bought Vegetables','11 Mom’s Dumplings, Frozen','12 The Boarding Pass','As imagined']}},
+    {L:{t:'note', lab:'As it was · 2020s', h:'A real fridge', it:'A New York fridge, 2024: two countries on four shelves.'},
+     C:{img:'real_2020s', lab:'As it was · 2020s'},
+     R:{t:'legend', lab:'What is inside', legend:['Store-bought dumplings','Frozen bao','Pre-made meals','Kimchi jar','Oat milk','Leftover takeout','Chili crisp','Cold brew','Bok choy','Eggs, a dozen','Soy sauce','Sriracha','Lao Gan Ma']}},
+    {L:{t:'text', lab:'Context · 2020s', h:'Sealed and Shipped', ps:['In January 2020 Wuhan was locked down, and the fridge became a measure of safety. Families counted how many days of food they had. Schools moved online, and travel stopped.']},
+     C:{img:'20_gate', lab:'A residential gate in Shanghai, spring 2022.'},
+     R:{t:'text', ps:['In spring 2022 Shanghai locked down for about two months. Neighbours organised group purchases of vegetables through chat groups, and freezers filled with whatever arrived. Most restrictions ended in December 2022.','When borders opened again, students flew back out. Their suitcases held chili crisp and dried noodles, and their phones held a mother’s dumpling recipe, sent as a voice message, for a freezer in New York.']}},
+    {L:{t:'timeline', lab:'Timeline · 2020s', ys:[['2020','Wuhan lockdown; classes move online'],['2021','Pre-made meals boom'],['2022','Shanghai lockdown; group buying'],['2022','Restrictions end in December'],['2023','International flights return']]},
+     C:{img:'20_antigen', lab:'Antigen tests, masks and a health-code app.'},
+     R:{t:'text', lab:'At home', ps:['The fridge became a supply room. Many families bought a second freezer, learned which vegetables lasted longest, and kept a list on the door of what was inside and how many days it would cover.']}},
+    {L:{t:'did', lab:'Home · 2020–2022', h:'School at home', did:['Counted how many days of food were left','Went to class on a laptop','Joined group-buy chats','Flew abroad again']},
+     C:{img:'20_online', lab:'School at home: a laptop on the desk, 2020.'},
+     R:{t:'note', lab:'What people did', it:'For two years the kitchen table was also a classroom, an office and a sorting desk for whatever arrived at the gate.'}},
+    {L:{t:'objt', n:'10', name:'Group-Bought Vegetables', zh:'团购的菜', year:'2020', kick:'During lockdown, a box of vegetables was news worth sharing.', ps:['When compounds sealed their gates, food came through chat groups. One neighbour collected orders, another negotiated with a supplier, and boxes arrived at the gate with no say over what was inside.']},
+     C:{img:'20_veg', lab:'No. 10 · Group-bought vegetables · 2020'},
+     R:{t:'text', ps:['People photographed every delivery: a cabbage, three potatoes, a rare bag of eggs. The fridge became a ledger of days, and the freezer held whatever might last longest.','Neighbours who had never spoken traded eggs for flour through a chat group. The deliveries were uneven and often random, but for a few weeks they made a compound feel like a village.','Many families still keep more in the freezer than they need. The habit outlived the gates.'], q:'“The habit outlived the gates.”'}},
+    {L:{t:'objt', n:'11', name:'Mom’s Dumplings, Frozen', zh:'妈妈包的饺子', year:'2023', kick:'Video calls helped: a mother showed how to pinch the edge, how much ginger to add, how long to boil. The recipe could be sent. The hands could not.', ps:['Before a flight back to school abroad, a mother folds dumplings, dozens and sometimes hundreds. Some are eaten that night. The rest go into the family freezer, labelled and dated, waiting for the next homecoming.']},
+     C:{img:'20_dumplings', lab:'No. 11 · Mom’s dumplings, frozen · 2023'},
+     R:{t:'text', ps:['The last thing a parent can still feed you is in the freezer.','On the other side of the world, the child buys a bag of frozen dumplings from an Asian grocery. They are fine. They are not the same. The bag sits at the back of a shared New York freezer and is eaten slowly, on bad days.','This is what the freezer was always for: stopping time for something we are not ready to use up.'], q:'“Stopping time for something we are not ready to use up.”'}},
+    {L:{t:'objt', n:'12', name:'The Boarding Pass', zh:'登机牌', year:'2024', kick:'PEK to JFK: thirteen hours, and a suitcase that smells of chili.', ps:['After three years of closed borders, flights resumed in 2023, and students crowded back onto them. Suitcases were packed by weight: books, clothes, and as many jars of sauce as the rules allowed.']},
+     C:{img:'20_airport', lab:'No. 12 · The boarding pass · 2024'},
+     R:{t:'text', ps:['Airports filled with families saying goodbye in masks, pushing trolleys of luggage and boxes of food. Some students had not been home for three years; others were leaving for the first time.','The boarding pass ends up on the fridge door, under a magnet, beside a photo-booth strip and a grocery receipt. It is the newest thing on the door and already a memory.','Forty years after a fridge entered the living room under lace, the fridge is where a life abroad keeps its home.'], q:'“The fridge is where a life abroad keeps its home.”'}},
+    {L:{t:'end', line:'Some things are frozen to keep them fresh. Some, to keep us close.'},
+     R:{t:'note', lab:'As imagined', h:'The decade, filed away', it:'The decade sealed in: things that kept us apart, and things that brought us back.'}},
+  ]},
+];
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+                set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } } };
+const NOW = new Date();
+const YEAR = NOW.getFullYear();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= sound: every decade is synthesised, then muffled by its frost ================= */
+const Sound = {
+  ac:null, on:false, master:null, ch:{},
+  start(){
+    if(!this.ac){
+      const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      this.ac = new AC(); this.master = this.ac.createGain(); this.master.gain.value = 0; this.master.connect(this.ac.destination);
+      this.noiseBuf = (()=>{ const b=this.ac.createBuffer(1,this.ac.sampleRate*2,this.ac.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; })();
+      for(const d of D.concat([{k:'yours'}])) this.makeChannel(d.k);
+      this.loop = setInterval(()=>this.tick(), 220);
+    }
+    this.ac.resume(); this.on = true;
+    this.master.gain.setTargetAtTime(.55, this.ac.currentTime, .4);
+  },
+  stop(){ if(!this.ac) return; this.on=false; this.master.gain.setTargetAtTime(0, this.ac.currentTime, .2); },
+  makeChannel(k){
+    const ac=this.ac, vol=ac.createGain(), filt=ac.createBiquadFilter(), bus=ac.createGain();
+    filt.type='lowpass'; filt.frequency.value=260; filt.Q.value=.7; vol.gain.value=0;
+    bus.connect(filt); filt.connect(vol); vol.connect(this.master);
+    // the compressor hum: older fridges are louder and lower
+    const age = {'1980s':1,'1990s':.8,'2000s':.6,'2010s':.4,'2020s':.3,'yours':.25}[k];
+    const base = {'1980s':98,'1990s':104,'2000s':110,'2010s':118,'2020s':122,'yours':120}[k];
+    const hum = ac.createGain(); hum.gain.value = .05*age; hum.connect(vol);
+    [1,2,3].forEach((m,i)=>{ const o=ac.createOscillator(); o.type='sine'; o.frequency.value=base*m*(1+(Math.random()-.5)*.004); const g=ac.createGain(); g.gain.value=[1,.45,.2][i]; o.connect(g); g.connect(hum); o.start(); });
+    const n=ac.createBufferSource(); n.buffer=this.noiseBuf; n.loop=true; const nf=ac.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=380; nf.Q.value=.8; const ng=ac.createGain(); ng.gain.value=.25*age; n.connect(nf); nf.connect(ng); ng.connect(hum); n.start();
+    // room tone behind the door
+    const r=ac.createBufferSource(); r.buffer=this.noiseBuf; r.loop=true; const rf=ac.createBiquadFilter(); rf.type='bandpass'; rf.frequency.value=900; rf.Q.value=.4; const rg=ac.createGain(); rg.gain.value=.018; r.connect(rf); rf.connect(rg); rg.connect(bus); r.start();
+    this.ch[k] = {vol, filt, bus, next: ac.currentTime + 1 + Math.random()*2, target:0};
+    // a recording at sounds/<decade>.mp3 replaces the synthesised sounds for that fridge
+    if(D.some(d=>d.k===k)) fetch('sounds/'+k+'.mp3').then(r=> r.ok ? r.arrayBuffer() : Promise.reject())
+      .then(b=> new Promise((res,rej)=> ac.decodeAudioData(b,res,rej)))
+      .then(buf=>{ const src=ac.createBufferSource(); src.buffer=buf; src.loop=true; const g=ac.createGain(); g.gain.value=.9; src.connect(g); g.connect(bus); src.start(); this.ch[k].recorded=true; })
+      .catch(()=>{});
+  },
+  set(k, level, clear){
+    const c=this.ch[k]; if(!c) return; const t=this.ac.currentTime;
+    c.target = level;
+    c.vol.gain.setTargetAtTime(level, t, .35);
+    c.filt.frequency.setTargetAtTime(240 + 9000*Math.pow(clear,2.2), t, .25);
+  },
+  tick(){
+    if(!this.on) return;
+    const t=this.ac.currentTime;
+    for(const k in this.ch){ const c=this.ch[k]; if(c.recorded || c.target<.02 || t<c.next) continue; this.event(k, c.bus, t+.05); c.next = t + 2.2 + Math.random()*3.2; }
+  },
+  /* small instruments */
+  tone(dest,t,f,dur,{type='sine',g=.2,a=.005,glide=0}={}){ const ac=this.ac,o=ac.createOscillator(),e=ac.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(glide) o.frequency.exponentialRampToValueAtTime(f*glide,t+dur); e.gain.setValueAtTime(0,t); e.gain.linearRampToValueAtTime(g,t+a); e.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(e); e.connect(dest); o.start(t); o.stop(t+dur+.05); },
+  noise(dest,t,dur,{f=1000,q=1,type='bandpass',g=.2}={}){ const ac=this.ac,s=ac.createBufferSource(),fl=ac.createBiquadFilter(),e=ac.createGain(); s.buffer=this.noiseBuf; fl.type=type; fl.frequency.value=f; fl.Q.value=q; e.gain.setValueAtTime(g,t); e.gain.exponentialRampToValueAtTime(.0001,t+dur); s.connect(fl); fl.connect(e); e.connect(dest); s.start(t, Math.random()); s.stop(t+dur+.05); },
+  bell(dest,t,f,g=.12,dur=1.4){ [[1,1],[2.76,.5],[5.4,.25],[8.9,.12]].forEach(([m,a])=>this.tone(dest,t,f*m,dur/m**.3,{g:g*a,a:.002})); },
+  melody(dest,t,notes,step,opt){ notes.forEach((n,i)=>{ if(n) this.tone(dest,t+i*step,440*Math.pow(2,(n-69)/12),step*.95,opt); }); },
+  event(k,dest,t){
+    const r=Math.random();
+    switch(k){
+      case '1980s': // bicycle bell, the ice-pop vendor's wooden block, a radio tune
+        if(r<.4){ this.bell(dest,t,2350,.1,.9); this.bell(dest,t+.16,2350,.09,.9); }
+        else if(r<.7){ for(let i=0;i<3;i++) this.noise(dest,t+i*.2,.06,{f:850,q:6,g:.45}); }
+        else { this.noise(dest,t,1.6,{f:1800,q:.6,g:.03}); this.melody(dest,t+.1,[69,72,74,76,74,72,69,null,67,69],.28,{type:'triangle',g:.05}); }
+        break;
+      case '1990s': // pager, tv static, a cassette pop line
+        if(r<.4){ for(let i=0;i<3;i++) this.tone(dest,t+i*.16,2900,.09,{type:'square',g:.05}); }
+        else if(r<.65){ this.noise(dest,t,.7,{f:4000,type:'highpass',g:.08}); this.tone(dest,t+.7,1000,.6,{g:.03}); }
+        else { this.noise(dest,t,1.8,{f:3000,q:.5,g:.012}); this.melody(dest,t,[64,67,69,71,69,67,64,62,64],.24,{type:'triangle',g:.05}); }
+        break;
+      case '2000s': // a ringtone, a text message, a modem
+        if(r<.4){ this.melody(dest,t,[76,79,81,79,76,74,76,null,76,79,83,81],.13,{type:'square',g:.035}); }
+        else if(r<.75){ this.tone(dest,t,1320,.08,{type:'square',g:.04}); this.tone(dest,t+.14,1320,.08,{type:'square',g:.04}); }
+        else { this.tone(dest,t,1200,.35,{g:.04,glide:2}); this.noise(dest,t+.35,.6,{f:2400,q:2,g:.05}); }
+        break;
+      case '2010s': // a message, a train chime, a scooter horn
+        if(r<.45){ this.tone(dest,t,880,.25,{g:.07}); this.tone(dest,t+.12,1318,.35,{g:.06}); }
+        else if(r<.75){ this.bell(dest,t,784,.06,1.5); this.bell(dest,t+.4,1046,.06,1.5); this.bell(dest,t+.8,1318,.06,1.8); }
+        else { this.tone(dest,t,620,.12,{type:'square',g:.04}); this.tone(dest,t+.18,620,.12,{type:'square',g:.04}); }
+        break;
+      case '2020s': // a code scan, a delivery ping, an airport chime, typing
+        if(r<.35){ this.tone(dest,t,1000,.13,{g:.08}); }
+        else if(r<.55){ this.tone(dest,t,600,.08,{g:.07,glide:1.5}); }
+        else if(r<.8){ [1318,1046,880,698].forEach((f,i)=>this.bell(dest,t+i*.45,f,.05,1.6)); }
+        else { for(let i=0;i<9;i++) this.noise(dest,t+i*.09+Math.random()*.03,.03,{f:3500,q:3,g:.12}); }
+        break;
+      default: this.tone(dest,t,660,.4,{g:.04}); this.tone(dest,t+.2,990,.5,{g:.03});
+    }
+  }
+};
+const soundBtn = $('#soundBtn');
+function setSound(on){ if(on) Sound.start(); else Sound.stop(); soundBtn.setAttribute('aria-pressed', on); soundBtn.textContent = on ? 'Sound on' : 'Sound off'; mixHall(); }
+soundBtn.addEventListener('click', ()=> setSound(!Sound.on));
+let soundAsked = false;
+
+/* ================= the hall ================= */
+const row = $('#row');
+const EX = {};   // per-fridge state
+let hovered = null;
+
+function frostTexture(w, h, img, seed){
+  const c = document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d');
+  let s = seed; const rnd = ()=> (s = (s*16807) % 2147483647) / 2147483647;
+  if(img && img.complete && img.naturalWidth){
+    g.filter='blur(' + Math.round(w*.035) + 'px) saturate(.35) brightness(1.18)';
+    const r = Math.max(w/img.naturalWidth, h/img.naturalHeight), iw=img.naturalWidth*r, ih=img.naturalHeight*r;
+    g.drawImage(img, (w-iw)/2, (h-ih)/2, iw, ih); g.filter='none';
+    g.fillStyle='rgba(226,236,242,.62)'; g.fillRect(0,0,w,h);
+  } else { g.fillStyle='rgba(230,238,243,.8)'; g.fillRect(0,0,w,h); }
+  // grain, drawn on its own canvas so the photo never has to be read back
+  const gn = document.createElement('canvas'); gn.width=Math.ceil(w/2); gn.height=Math.ceil(h/2); const gg=gn.getContext('2d');
+  const id = gg.createImageData(gn.width, gn.height), d=id.data;
+  for(let i=0;i<d.length;i+=4){ const v = 200 + rnd()*55; d[i]=v; d[i+1]=v; d[i+2]=v+4; d[i+3]=rnd()*70; }
+  gg.putImageData(id,0,0); g.drawImage(gn,0,0,w,h);
+  // crystals growing in from the edges
+  g.lineCap='round';
+  const fern = (x,y,a,len,depth)=>{
+    if(depth>4 || len<2) return;
+    const x2=x+Math.cos(a)*len, y2=y+Math.sin(a)*len;
+    g.strokeStyle='rgba(255,255,255,'+(.55-depth*.09)+')'; g.lineWidth=Math.max(.4, 1.6-depth*.35);
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x2,y2); g.stroke();
+    const n = 3 + Math.floor(rnd()*3);
+    for(let i=1;i<=n;i++){ const t=i/(n+1), px=x+(x2-x)*t, py=y+(y2-y)*t;
+      fern(px,py,a+.9+rnd()*.3,len*.36*(1-t*.5),depth+1); fern(px,py,a-.9-rnd()*.3,len*.36*(1-t*.5),depth+1); }
+    fern(x2,y2,a+(rnd()-.5)*.6,len*.55,depth+1);
+  };
+  const count = Math.round((w+h)/18);
+  for(let i=0;i<count;i++){
+    const side = Math.floor(rnd()*4), u=rnd();
+    const [x,y,a] = side===0?[u*w,0,Math.PI/2]: side===1?[u*w,h,-Math.PI/2]: side===2?[0,u*h,0]:[w,u*h,Math.PI];
+    fern(x,y,a+(rnd()-.5)*1.2, (w*.12+rnd()*w*.22), 0);
+  }
+  // a few loose flakes
+  for(let i=0;i<w*h/900;i++){ g.fillStyle='rgba(255,255,255,'+(rnd()*.5)+')'; g.beginPath(); g.arc(rnd()*w,rnd()*h,rnd()*1.4,0,7); g.fill(); }
+  return c;
+}
+
+function buildHall(){
+  row.innerHTML='';
+  const all = D.slice();
+  for(const d of all) row.appendChild(exhibit(d));
+  for(const e of EXAMPLES) row.appendChild(exampleExhibit(e));
+  row.appendChild(yoursExhibit());
+  sizeHall();
+}
+
+function exhibit(d){
+  const el = document.createElement('div'); el.className='ex'; el.dataset.k=d.k;
+  const frost = YEAR - d.start;
+  el.innerHTML = `<span class="tagx">Vol. ${d.no}</span>
+    <div class="fr" data-k="${d.k}">
+      <img class="front" src="${IMG(d.front)}" alt="${d.years} fridge: ${esc(d.title)}">
+      <img class="film" src="${IMG(d.film)}" alt="">
+      <canvas aria-label="Frost on the ${d.years} fridge. Drag to wipe it off, or press Enter." tabindex="0"></canvas>
+      <div class="hint">Wipe the frost</div>
+      <button class="open" aria-label="Open the ${d.years} fridge"></button>
+      <div class="dim" aria-hidden="true"><span>${Math.round(d.h*9*25.4)} mm</span></div>
+    </div>
+    <div class="card">
+      <div class="no lab"><span>No. ${d.no}</span><span>${d.years}</span></div>
+      <div class="cz">${d.zh}</div>
+      <div class="ct">${esc(d.title)}</div>
+      <div class="lab">Frost · ${frost} years</div>
+      <div class="bar"><i></i></div>
+      <div class="state lab"><span class="st">Frozen · −18°C</span></div>
+    </div>`;
+  const st = { d, el, fr: el.querySelector('.fr'), cv: el.querySelector('canvas'), bar: el.querySelector('.bar i'), stl: el.querySelector('.st'), thawed:false, avg:1, last:0, dirty:true };
+  EX[d.k] = st;
+  wireFrost(st, el.querySelector('img.front'));
+  st.open = ()=> openBook(d);
+  el.querySelector('.open').addEventListener('click', ()=> st.open());
+  el.addEventListener('pointerenter', ()=>{ hovered=d.k; mixHall(); });
+  el.addEventListener('pointerleave', ()=>{ if(hovered===d.k){ hovered=null; mixHall(); } });
+  return el;
+}
+
+function wireFrost(st, img){
+  const cv = st.cv;
+  st.mask = null;
+  const setup = ()=>{
+    const r = cv.getBoundingClientRect(); if(!r.width) return;
+    const dpr = Math.min(1.5, window.devicePixelRatio||1);
+    const w = Math.round(r.width*dpr), h = Math.round(r.height*dpr);
+    if(st.w===w && st.h===h) return;
+    const old = st.mask;
+    const m = document.createElement('canvas'); m.width=w; m.height=h; const mg=m.getContext('2d');
+    if(old){ mg.drawImage(old,0,0,w,h); } else { mg.fillStyle='#000'; mg.fillRect(0,0,w,h); }
+    st.mask = m; st.w=w; st.h=h; cv.width=w; cv.height=h;
+    st.tex = frostTexture(w,h,img, 7 + st.d.k.length*13 + (st.d.start||2026));
+    st.dirty = true; draw(st);
+  };
+  st.setup = setup;
+  if(img && !img.complete) img.addEventListener('load', ()=>{ st.w=0; setup(); }, {once:true});
+  let down=false, lx=0, ly=0;
+  const stamp = (x,y)=>{
+    const g = st.mask.getContext('2d'), r = Math.max(16, st.w*.17);
+    g.globalCompositeOperation='destination-out';
+    const gr = g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(0,0,0,'+st.d.strength+')'); gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); g.globalCompositeOperation='source-over';
+    st.dirty = true;
+  };
+  const pos = e => { const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*st.w/r.width, (e.clientY-r.top)*st.h/r.height]; };
+  cv.addEventListener('pointerdown', e=>{
+    if(st.thawed) return; down=true; cv.setPointerCapture(e.pointerId); [lx,ly]=pos(e); stamp(lx,ly);
+    st.fr.classList.add('touched'); st.touching=true; const fh=$('#firstHint'); if(fh) fh.classList.add('done');
+    if(!soundAsked){ soundAsked=true; if(!Sound.on) setSound(true); }
+  });
+  cv.addEventListener('pointermove', e=>{
+    if(!down) return; const [x,y]=pos(e); const dist=Math.hypot(x-lx,y-ly), step=Math.max(3, st.w*.025);
+    for(let i=step;i<=dist;i+=step){ stamp(lx+(x-lx)*i/dist, ly+(y-ly)*i/dist); }
+    if(dist>=step){ lx=x; ly=y; }
+  });
+  const up = ()=>{ down=false; st.touching=false; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('keydown', e=>{
+    if(e.key!=='Enter' && e.key!==' ') return; e.preventDefault(); st.fr.classList.add('touched');
+    for(let i=0;i<14;i++) stamp(st.w*(.15+Math.random()*.7), st.h*(.08+Math.random()*.84));
+  });
+}
+
+function draw(st){
+  if(!st.tex) return;
+  const g = st.cv.getContext('2d');
+  g.globalCompositeOperation='source-over'; g.clearRect(0,0,st.w,st.h);
+  g.drawImage(st.tex,0,0); g.globalCompositeOperation='destination-in'; g.drawImage(st.mask,0,0);
+  g.globalCompositeOperation='source-over';
+}
+
+const probe = document.createElement('canvas'); probe.width=24; probe.height=48; const pg = probe.getContext('2d',{willReadFrequently:true});
+function measure(st){
+  pg.clearRect(0,0,24,48); pg.drawImage(st.mask,0,0,24,48);
+  const d = pg.getImageData(0,0,24,48).data; let s=0; for(let i=3;i<d.length;i+=4) s+=d[i];
+  return s/(255*24*48);
+}
+const THAW = .32;
+function frame(t){
+  for(const k in EX){
+    const st = EX[k]; if(st.thawed || !st.tex || !st.mask) continue;
+    if(!st.touching && t - (st.lastGrow||0) > 120 && st.avg < .995){ // ice slowly grows back when nobody is touching it
+      const g = st.mask.getContext('2d'); g.fillStyle='rgba(0,0,0,'+st.d.regrow+')'; g.fillRect(0,0,st.w,st.h); st.lastGrow=t; st.dirty=true;
+    }
+    if(st.dirty){ draw(st); st.dirty=false;
+      if(t - st.last > 140){ st.last=t; st.avg = measure(st);
+        const p = Math.max(0, Math.min(1, (1-st.avg)/(1-THAW)));
+        st.bar.style.width = (p*100).toFixed(1)+'%';
+        st.stl.textContent = p<.02 ? 'Frozen · −18°C' : p<1 ? 'Thawing · ' + Math.round(p*100) + '%' : '';
+        if(st.avg <= THAW) thaw(st);
+        mixHall();
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+function thaw(st){
+  st.thawed = true; st.fr.classList.add('thawed'); st.bar.style.width='100%';
+  const s = st.el.querySelector('.state');
+  s.innerHTML = '<button>Open the door</button>';
+  s.querySelector('button').addEventListener('click', ()=> st.open ? st.open() : openBook(st.d));
+  mixHall();
+}
+function mixHall(){
+  if(!Sound.ac) return;
+  for(const k in Sound.ch){
+    const st = EX[k];
+    if(!st && !(readerOpen && B && B.d.k===k)){ Sound.set(k,0,0); continue; }
+    const clear = st.thawed ? 1 : Math.max(0, Math.min(1,(1-st.avg)/(1-THAW)));
+    if(readerOpen){ const own = B && B.d.k===k; Sound.set(k, own ? .9 : 0, own ? (B.k>0 ? 1 : .3) : 0); continue; }
+    let lvl = hovered ? (hovered===k ? 1 : .06) : .16;
+    Sound.set(k, lvl, clear);
+  }
+}
+
+function sizeHall(){
+  const exs=[...row.querySelectorAll('.ex')];
+  const W=row.clientWidth, cols = W>=900 ? 3 : (W>=540 ? 2 : 1);
+  row.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+  const pad = W < 760 ? 32 : 48, cellW = W/cols - pad;
+  const ppi = Math.min(cellW*0.5/3.94, Math.min(window.innerHeight*0.48, 420)/7.78);
+  const stageH = 7.78*ppi;
+  exs.forEach(ex=>{ const k=ex.dataset.k, d=D.find(x=>x.k===k), e=EXAMPLES.find(x=>x.id===k);
+    const S = d ? d : e ? SHAPES[e.f.shape] : SHAPES[(MY||{shape:'1990s'}).shape];
+    const fr=ex.querySelector('.fr'); fr.style.width=(S.w*ppi)+'px'; fr.style.height=(S.h*ppi)+'px'; fr.style.marginTop=(stageH - S.h*ppi)+'px'; });
+  requestAnimationFrame(()=>{ for(const k in EX) EX[k].setup && EX[k].setup(); });
+}
+let rz; addEventListener('resize', ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ sizeHall(); if(readerOpen) layoutBook(true); }, 120); });
+
+/* ================= the book ================= */
+let readerOpen = false, B = null;
+const reader=$('#reader'), bookEl=$('#book'), stage=$('#stage');
+
+function hd(left, right){ return `<div class="hd"><span>${left || right || ''}</span></div>`; }
+function ft(n){ return `<div class="ft"><span></span><span>${n}</span></div>`; }
+
+function renderPage(d, p, n, side){
+  const ir = side==='l' ? ' ir' : '';
+  const R = n%2 ? 'Memory Storage' : d.vol;
+  switch(p.t){
+    case 'cover': return coverPaper(d);
+    case 'back': return backCover(d);
+    case 'title': return `<div class="pg${ir}">${hd(d.vol,'')}
+      <div class="l" style="margin-bottom:.7em">${d.k==='yours'?d.years:d.k} · <span class="zh">${d.zh}</span></div>
+      <h2>${esc(d.title)}</h2><h3>${esc(p.dek)}</h3><p>${esc(p.intro)}</p>
+      ${p.toc ? `<div class="l" style="margin-top:1.2em">In this volume</div><ul class="toc">${p.toc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      ${n ? ft(String(n).padStart(2,'0')) : ''}</div>`;
+    case 'image': return `<div class="pg${ir}">${hd(p.lab, R)}
+      <p class="cap">${esc(p.cap)}</p>
+      <figure style="flex:1"><img src="${IMG(p.img)}" alt="${esc(p.cap)}" style="flex:1;object-fit:${p.fit||'cover'}"></figure>
+      ${p.legend ? `<div class="legend">${p.legend.map((x,i)=>`<div><span>${i+1}</span><span>${esc(x)}</span></div>`).join('')}</div>`:''}
+      ${ft(String(n).padStart(2,'0'))}</div>`;
+    case 'text': return `<div class="pg${ir}">${hd(p.lab||'', R)}${p.h?`<h2>${esc(p.h)}</h2>`:''}
+      ${p.ps.map(x=>`<p>${esc(x)}</p>`).join('')}${p.q?`<div class="quote">${esc(p.q)}</div>`:''}${n?ft(String(n).padStart(2,'0')):''}</div>`;
+    case 'timeline': return `<div class="pg${ir}">${hd(p.lab, R)}
+      ${p.ys.map(([y,e])=>`<div class="tl"><b>${y}</b><span>${esc(e)}</span></div>`).join('')}
+      ${p.did?`<div class="l" style="margin-top:1.4em;margin-bottom:.4em">What people did</div>${p.did.map((x,i)=>`<div class="did"><span>0${i+1}</span><span>${esc(x)}</span></div>`).join('')}`:''}
+      ${n?ft(String(n).padStart(2,'0')):''}</div>`;
+    case 'photo': return `<div class="pg${ir}">${hd(d.vol, R)}
+      ${p.imgs.map(([im,c])=>`<figure style="flex:1;${p.narrow?'align-items:center':''}"><img src="${IMG(im)}" alt="${esc(c)}" style="flex:1;${p.narrow?'width:62%;object-fit:contain':''}"><p class="cap" style="margin:0">${esc(c)}</p></figure>`).join('<div style="height:1.2em"></div>')}
+      ${ft(String(n).padStart(2,'0'))}</div>`;
+    case 'objp': return `<div class="pg${ir}">${hd(d.vol,'')}
+      <figure style="flex:1"><img src="${IMG(p.img)}" alt="${esc(p.name)}" style="flex:1"></figure>
+      <div class="l" style="display:flex;justify-content:space-between;margin-top:.9em;border-top:.06em solid var(--ink);padding-top:.5em"><span>No. ${p.n} · ${esc(p.name)}</span><span>${p.year}</span></div>
+      <p class="cap" style="margin-top:.6em">${esc(p.kick)}</p>
+      <div class="quote" style="margin-top:.4em">${esc(p.q)}</div>
+      ${ft(String(n).padStart(2,'0'))}</div>`;
+    case 'objt': return `<div class="pg${ir}">
+      <div class="hd" style="margin-bottom:.6em"><span>No. ${p.n}<br>Frozen ${p.year} · −18°C</span><span class="numr">/${p.n}</span></div>
+      <h2>${esc(p.name)}</h2><div class="zn">${esc(p.zh)}</div>
+      ${p.kick?`<p class="cap">${esc(p.kick)}</p>`:''}
+      ${p.ps.map(x=>`<p>${esc(x)}</p>`).join('')}
+      ${n?ft(String(n).padStart(2,'0')):''}</div>`;
+    case 'end': return `<div class="pg${ir}">
+      <div style="display:flex;justify-content:flex-end"><div class="vz big">${esc(d.zh)}</div></div>
+      <div style="margin-top:auto"><p class="end">${esc(p.line)}</p><div class="rule"></div>
+      <div class="l">${d.k==='yours'?'End of '+d.years:'End of the '+d.k} · Thawed</div></div>
+      ${n?ft(String(n).padStart(2,'0')):''}</div>`;
+    case 'toc': return `<div class="pg${ir}">${hd('In this volume','')}<ul class="toc">${p.toc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    case 'note': return `<div class="pg${ir}">${hd(p.lab,'')}${p.h?`<h2>${esc(p.h)}</h2>`:''}<p class="cap">${esc(p.it)}</p></div>`;
+    case 'legend': return `<div class="pg${ir}">${hd(p.lab,'')}<div class="legend one">${p.legend.map((x,i)=>`<div><span>${i+1}</span><span>${esc(x)}</span></div>`).join('')}</div></div>`;
+    case 'did': return `<div class="pg${ir}">${hd(p.lab,'')}${p.h?`<h2>${esc(p.h)}</h2>`:''}${p.did.map((x,i)=>`<div class="did"><span>0${i+1}</span><span>${esc(x)}</span></div>`).join('')}</div>`;
+    case 'html': return `<div class="pg${ir}">${p.html}</div>`;
+  }
+  return '<div class="pg"></div>';
+}
+
+function coverPaper(d){
+  const [x,y,w,h] = d.cover.box || [0,0,0,0];
+  const img = d.cover.html ? d.cover.html : `<img class="ph" src="${IMG(d.cover.photo)}" alt="" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%">`;
+  return `<div class="pg cover"><img class="papr" src="${IMG('paper')}" alt="">${img}
+    <div class="in"><div class="hd" style="margin-bottom:1.4em"><span>Memory Storage</span><span>Vol. ${d.no} / ${d.k==='yours'?'06':'05'}</span></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;width:max-content"><div class="cz">${d.zh}</div><div class="dec" data-fit>${esc(d.dec)}</div></div>
+      <div class="ft" style="margin-top:auto"><span>${d.years}</span><span>Keep frozen · −18°C</span></div></div></div>`;
+}
+function backCover(d){
+  const bars = Array.from({length:26},(_,i)=>`<i style="width:${[.08,.16,.08,.24,.08][ (i*7+d.no.charCodeAt(1))%5 ]}em"></i>`).join('');
+  return `<div class="pg backc"><img class="papr" src="${IMG('paper')}" alt=""><div class="in">
+    <div class="bc">${bars}</div>
+    <div class="l" style="color:var(--ink)">MS-${d.no} · ${d.years.slice(0,4)}${d.k==='yours'?'':'s'} · Keep frozen <span class="zh" style="letter-spacing:.1em">冷藏记忆</span></div></div></div>`;
+}
+function coverFull(d, Wpt){
+  return `<div class="pg full" style="width:calc(var(--pt) * ${Wpt})"><img src="${IMG(d.front)}" alt=""><img src="${IMG(d.film)}" alt="">
+    <div class="lbox" style="left:1.4em;top:1.4em"><div class="cz vz" style="font-size:4.1em;font-weight:700">${d.zh}</div><div class="dec" data-fit style="font-weight:700;line-height:1;margin-top:.25em">${esc(d.dec)}</div></div>
+    <div class="lbox l" style="right:1.4em;bottom:1.6em;align-items:flex-end;color:var(--ink);padding:.5em .7em">${d.years}<br>Keep frozen · −18°C</div></div>`;
+}
+function picture(c, Wpt){
+  return `<div class="pg" style="width:calc(var(--pt) * ${Wpt});padding:2.82em 2em 2.4em">
+    ${c.cap?`<p class="cap">${esc(c.cap)}</p>`:''}
+    <figure style="flex:1"><img src="${IMG(c.img)}" alt="${esc(c.lab)}" style="flex:1;object-fit:${c.fit||'cover'}"></figure>
+    <div class="l" style="text-align:center;margin-top:.8em">${esc(c.lab)}</div></div>`;
+}
+function split(html, Wpt, offPt, widthPt){
+  return `<div class="clip"><div class="full2" style="width:calc(var(--pt) * ${Wpt});left:calc(var(--pt) * ${-offPt})">${html}</div></div>`;
+}
+
+/* build a book model: leaves with faces, geometry in points */
+function bookModel(d){
+  const Wpt = d.w*72, Hpt = d.h*72;
+  if(d.kind==='single'){
+    const pages = [{t:'cover'}].concat(d.pages);
+    if(pages.length%2===1) pages.push({t:'back'}); else pages.push({t:'html',html:''},{t:'back'});
+    const leaves=[];
+    for(let i=0;i<pages.length;i+=2){
+      leaves.push({front: renderPage(d,pages[i],i+1,'l'), back: renderPage(d,pages[i+1],i+2,'r')});
+    }
+    return {d, kind:'single', Wpt, Hpt, leaves, n:leaves.length, total:pages.length};
+  }
+  const s = d.seam, sW = s*Wpt, rW = Wpt-sW;
+  const pics = [coverFull(d,Wpt)].concat(d.views.slice(0,-1).map(v=>picture(v.C,Wpt)));
+  const L=[], R=[];
+  d.views.forEach((v,i)=>{
+    L.push({front: split(pics[i],Wpt,0), back: renderPage(d,v.L,0,'l')});
+    R.push({front: split(pics[i],Wpt,sW), back: renderPage(d,v.R,0,'r')});
+  });
+  const base = picture({img:d.base.img, lab:d.base.lab, fit:'cover'}, Wpt);
+  return {d, kind:'double', Wpt, Hpt, sW, rW, L, R, base, n:d.views.length};
+}
+
+function openBook(d){
+  B = bookModel(d); B.k = 0; B.step = 0;
+  bookEl.innerHTML = ''; bookEl.setAttribute('lang','en');
+  const mk = (cls, front, back)=>{ const l=document.createElement('div'); l.className='leaf '+cls; l.innerHTML=`<div class="face front">${front}</div><div class="face back">${back}</div>`; bookEl.appendChild(l); return l; };
+  if(B.kind==='single'){
+    B.els = B.leaves.map((lf,i)=>{ const el=mk(i===0?'first':'', lf.front, lf.back); el.addEventListener('click', ()=> (i < B.k ? prev() : next())); return el; });
+  } else {
+    const base = document.createElement('div'); base.className='base'; base.innerHTML=B.base; bookEl.appendChild(base); B.baseEl=base;
+    B.elsL = B.L.map((lf,i)=>{ const el=mk((i===0?'first ':'')+'dl', lf.front, lf.back); el.addEventListener('click', ()=> (i < B.k ? prev() : next())); return el; });
+    B.elsR = B.R.map((lf,i)=>{ const el=mk((i===0?'first ':'')+'dr', lf.front, lf.back); el.addEventListener('click', ()=> (i < B.k ? prev() : next())); return el; });
+    base.addEventListener('click', prev);
+  }
+  $('#rTitle').innerHTML = `${esc(d.vol)} · <span class="zh">${esc(d.zh)}</span>`;
+  reader.hidden = false; readerOpen = true; document.body.style.overflow='hidden';
+  $('#rHint').style.opacity = 1;
+  layoutBook(false);
+  fitDecades();
+  mixHall();
+  $('#rNext').focus({preventScroll:true});
+}
+function closeBook(){
+  if(B && B.k>0){ B.k=0; B.step=0; applyLeaves(); camera(); setTimeout(()=>{ hideReader(); }, reduced?0:1100); }
+  else hideReader();
+}
+function hideReader(){ reader.hidden=true; readerOpen=false; document.body.style.overflow=''; mixHall(); }
+
+function layoutBook(keep){
+  const sr = stage.getBoundingClientRect();
+  const availH = sr.height - 36, availW = sr.width - 32;
+  let ppt = Math.min(availH/B.Hpt, availW/(2*B.Wpt));
+  B.mobile = false;
+  if(sr.width < 700 && ppt*8.5 < 11.5){ ppt = Math.min(availH/B.Hpt, availW/B.Wpt); B.mobile = true; }
+  B.ppt = ppt; B.V = sr.width;
+  const W = B.Wpt*ppt, H = B.Hpt*ppt;
+  bookEl.style.setProperty('--pt', ppt+'px');
+  bookEl.style.width = (2*W)+'px'; bookEl.style.height = H+'px'; bookEl.style.marginTop = (-H/2)+'px';
+  if(B.kind==='single'){
+    B.els.forEach(el=>{ el.style.left='0px'; el.style.width=W+'px'; el.style.height=H+'px'; el.style.transformOrigin='100% 50%'; });
+  } else {
+    const sW=B.sW*ppt, rW=B.rW*ppt;
+    B.baseEl.style.left=sW+'px'; B.baseEl.style.width=W+'px'; B.baseEl.style.height=H+'px';
+    B.elsL.forEach(el=>{ el.style.left=sW+'px'; el.style.width=sW+'px'; el.style.height=H+'px'; el.style.transformOrigin='0 50%'; });
+    B.elsR.forEach(el=>{ el.style.left=(2*sW)+'px'; el.style.width=rW+'px'; el.style.height=H+'px'; el.style.transformOrigin='100% 50%'; });
+  }
+  B.steps = buildSteps();
+  if(!keep){ B.step=0; B.k=0; bookEl.querySelectorAll('.leaf').forEach(l=>l.style.transition='none'); } else { const i=B.steps.findIndex(s=>s.k===B.k); B.step = i<0?0:i; }
+  applyLeaves(); camera(!keep);
+  if(!keep){ bookEl.offsetWidth; bookEl.querySelectorAll('.leaf').forEach(l=>l.style.transition=''); }
+}
+function buildSteps(){
+  const st=[], n=B.n;
+  if(B.kind==='single'){
+    st.push({k:0,f:'L'});
+    for(let k=1;k<n;k++){ st.push({k,f:'R'}); if(B.mobile) st.push({k,f:'L'}); }
+    st.push({k:n,f:'R'});
+  } else {
+    st.push({k:0,f:'C'});
+    for(let k=1;k<=n;k++){ if(B.mobile){ st.push({k,f:'OL'},{k,f:'C'},{k,f:'OR'}); } else st.push({k,f:'C'}); }
+  }
+  return st;
+}
+function applyLeaves(){
+  const k=B.k, n=B.n, z=(i,fl)=> fl ? i+1 : n-i+1;
+  const set = (el,i,deg)=>{ const fl=i<k; el.style.transform = `translateZ(${(fl?i:n-i)*0.6}px) rotateY(${fl?deg:0}deg)`; el.style.zIndex = z(i,fl); el.style.pointerEvents = (i===k||i===k-1)?'auto':'none'; };
+  if(B.kind==='single') B.els.forEach((el,i)=>set(el,i,180));
+  else { B.elsL.forEach((el,i)=>set(el,i,-180)); B.elsR.forEach((el,i)=>set(el,i,180)); }
+  mixHall();
+  $('#rPrev').disabled = B.step===0; $('#rNext').disabled = B.step===B.steps.length-1;
+  $('#rNext').textContent = B.k===0 ? 'Open the door ›' : (B.step===B.steps.length-1 ? 'End' : 'Next ›');
+  $('#rPos').textContent = B.k===0 ? 'Closed' : (B.k===n ? (B.kind==='double'?'Fully open':'Back cover') : (B.kind==='single' ? `Pages ${2*B.k}–${2*B.k+1} of ${B.total}` : `Opening ${B.k} of ${n}`));
+}
+function camera(instant){
+  const ppt=B.ppt, W=B.Wpt*ppt, k=B.k, n=B.n, V=B.V, s=B.steps[B.step];
+  let a,b,fa,fb;
+  if(B.kind==='single'){
+    if(k===0){a=0;b=W;} else if(k===n){a=W;b=2*W;} else {a=0;b=2*W;}
+    [fa,fb] = s.f==='L' ? [0,W] : [W,2*W];
+  } else {
+    const sW=B.sW*ppt, rW=B.rW*ppt;
+    if(k===0){a=sW;b=sW+W;} else {a=0;b=2*W;}
+    [fa,fb] = s.f==='OL' ? [0,sW] : s.f==='OR' ? [sW+W,2*W] : [sW,sW+W];
+    if(B.mobile && s.f==='OL') { fa=0; fb=Math.min(V-16, sW+W); }
+    if(B.mobile && s.f==='OR') { fb=2*W; fa=Math.max(fb-(V-16), sW); }
+  }
+  let c;
+  if(b-a <= V-16) c=(a+b)/2; else c=Math.max(a+V/2-8, Math.min(b-V/2+8, (fa+fb)/2));
+  if(instant){ bookEl.style.transition='none'; }
+  bookEl.style.transform = `translateX(${V/2 - c}px)`;
+  if(instant){ bookEl.offsetWidth; bookEl.style.transition=''; }
+}
+function go(delta){
+  const ns = B.step + delta; if(ns<0 || ns>=B.steps.length) return;
+  B.step = ns; B.k = B.steps[ns].k; applyLeaves(); camera();
+  $('#rHint').style.opacity = 0;
+}
+function next(){ go(1); } function prev(){ go(-1); }
+$('#rNext').addEventListener('click', next); $('#rPrev').addEventListener('click', prev);
+$('#rClose').addEventListener('click', closeBook);
+addEventListener('keydown', e=>{
+  if(!readerOpen) { if(e.key==='Escape' && !$('#builder').hidden) closeBuilder(); return; }
+  if(e.key==='Escape') return closeBook();
+  if(e.target.closest && e.target.closest('button') && (e.key===' '||e.key==='Enter')) return;
+  else if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); next(); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); prev(); }
+});
+// swipe to turn
+let sx=null, swiped=0; stage.addEventListener('pointerdown',e=>{sx=e.clientX;}); stage.addEventListener('pointerup',e=>{ if(sx===null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>50){ swiped=performance.now(); dx<0?next():prev(); } });
+stage.addEventListener('click', e=>{ if(performance.now()-swiped<400){ e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* fit the decade numerals to the width of the Chinese column, as on the printed covers */
+function fitDecades(){
+  bookEl.querySelectorAll('[data-fit]').forEach(el=>{
+    const col = el.previousElementSibling; if(!col) return;
+    const target = col.getBoundingClientRect().width; if(!target) return;
+    el.style.fontSize='100px'; el.style.display='inline-block'; el.style.whiteSpace='nowrap';
+    const w = el.getBoundingClientRect().width;
+    // store in points so it scales with the book
+    el.style.fontSize = `calc(var(--pt) * ${(100*target/w)/B.ppt})`;
+  });
+}
+
+/* ================= your fridge ================= */
+const SHAPES = {
+  '1980s':{w:2.40,h:5.90,doors:[[0,0,1,.30],[0,.30,1,.70]]},
+  '1990s':{w:2.40,h:6.47,doors:[[0,0,1,.36],[0,.36,1,.64]]},
+  '2000s':{w:2.62,h:7.78,doors:[[0,0,1,.60],[0,.60,1,.20],[0,.80,1,.20]]},
+  '2010s':{w:3.63,h:7.78,doors:[[0,0,.5,.60],[.5,0,.5,.60],[0,.60,1,.20],[0,.80,1,.20]]},
+  '2020s':{w:3.94,h:7.78,doors:[[0,0,.456,1],[.456,0,.544,1]]},
+};
+const COLORS = [['Olive','#8b8a5a'],['Cream','#e8dcae'],['Red glass','#7a1f27'],['Steel','#5a5c5e'],['Silver','#c8cbcd'],['White','#f4f3ef'],['Mint','#b9d3c4'],['Sky','#a9c4d6']];
+const DEF = ()=>({shape:'1990s', color:'#b9d3c4', name:'', surface:[], inside:[], stored:null});
+let MY = store.get('ms_myfridge') || null;
+let draft = null;
+function myW(){ return SHAPES[(MY||{shape:'1990s'}).shape].w; }
+function myH(){ return SHAPES[(MY||{shape:'1990s'}).shape].h; }
+
+function fridgeHTML(f, opts={}){
+  const S = SHAPES[f.shape];
+  const doors = S.doors.map(([x,y,w,h])=>`<div class="door" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%;background:${f.color}"></div>`).join('');
+  const handles = S.doors.map(([x,y,w,h])=>{ const right = x+w>=.99 && x>0; const vertical = h>.25;
+    return vertical ? `<div class="hdl" style="left:${(right? x+.06 : (w>.99 ? x+.05 : x+w-.07))*100}%;top:${(y+h*.12)*100}%;width:2.2%;height:${h*30}%"></div>`
+                    : `<div class="hdl" style="left:${(x+w*.3)*100}%;top:${(y+.025)*100}%;width:${w*40}%;height:.9%"></div>`; }).join('');
+  const mags = f.surface.map((m,i)=>magHTML(m,i,opts.edit)).join('');
+  return `<div class="mf" style="width:100%;height:100%;background:${f.color};font-size:${opts.fs||10}px">${doors}${handles}<div class="sheen"></div>${mags}</div>`;
+}
+function magHTML(m,i,edit){
+  const base = `data-i="${i}" style="left:${m.x*100}%;top:${m.y*100}%;--r:${m.r||0}deg;`;
+  const x = edit ? '<button class="x" aria-label="Remove">✕</button>' : '';
+  if(m.type==='photo') return `<div class="mag ph" ${base}width:${m.s||34}%"><img src="${m.src}" alt="">${x}</div>`;
+  if(m.type==='note') return `<div class="mag note" ${base}width:42%;font-size:1.1em">${esc(m.text)}${x}</div>`;
+  if(m.type==='dot') return `<div class="mag dot" ${base}width:9%;aspect-ratio:1;background:${m.c}">${x}</div>`;
+  if(m.type==='tag') return `<div class="mag tag" ${base}font-size:.8em">${esc(m.text)}${x}</div>`;
+  if(m.type==='band') return `<div class="mag" data-i="${i}" style="left:0;top:${m.y*100}%;width:100%;height:${m.h*100}%;transform:none;background:${m.c};cursor:default"></div>`;
+  if(m.type==='ecg') return `<svg class="mag" data-i="${i}" viewBox="0 0 100 20" preserveAspectRatio="none" style="left:0;top:${m.y*100}%;width:100%;height:9%;transform:translateY(-50%);overflow:visible"><path d="M0 10 H30 L34 4 L38 16 L42 1 L46 19 L50 10 H62 L65 7 L68 10 H100" fill="none" stroke="${m.c}" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`;
+  if(m.type==='stk') return `<div class="mag" ${base}width:${m.d}%;aspect-ratio:1;border-radius:50%;background:${m.bg};color:${m.fg};border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-family:var(--zh);font-weight:700;font-size:1em">${esc(m.text)}${x}</div>`;
+  if(m.type==='drip') return `<div class="mag" style="left:${m.x*100}%;top:0;width:5%;height:${m.h*100}%;transform:translateX(-50%);background:${m.c};border-radius:0 0 999px 999px;opacity:.92"></div>`;
+  if(m.type==='tape') return `<div class="mag" ${base}width:22%;height:2.6%;background:rgba(240,228,200,.85)"></div>`;
+  if(m.type==='badge') return `<div class="mag" ${base}width:38%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);font-size:.8em;line-height:1.2"><div style="background:#2f5f8a;height:.8em"></div><div style="display:flex;gap:6%;padding:7% 8%;align-items:center"><span style="width:28%;aspect-ratio:.8;background:#d9dbdd;flex:none"></span><span><b style="display:block;font-weight:600;font-family:var(--zh)">${esc(m.title)}</b><span style="letter-spacing:.1em;text-transform:uppercase;font-size:.75em;color:#6f695f">${esc(m.sub)}</span></span></div></div>`;
+  if(m.type==='splat') return `<div class="mag" ${base}width:${m.d}%;aspect-ratio:1.15;background:${m.c};border-radius:58% 42% 61% 39% / 45% 62% 38% 55%;opacity:.92"></div>`;
+  if(m.type==='chips') return `<div class="mag" ${base}display:flex;gap:3%;width:70%">${m.cs.map(c=>`<span style="flex:1;aspect-ratio:1;background:${c};box-shadow:0 1px 2px rgba(0,0,0,.2)"></span>`).join('')}</div>`;
+  return '';
+}
+
+function yoursExhibit(){
+  const el = document.createElement('div'); el.className='ex yours'+(MY&&MY.stored?' stored':''); el.dataset.k='yours';
+  if(MY && MY.stored){
+    el.innerHTML = `<div class="fr" data-k="yours"><div style="position:absolute;inset:0">${fridgeHTML(MY,{fs:8})}</div>
+      <canvas aria-label="Frost on your fridge. Drag to wipe it off, or press Enter." tabindex="0"></canvas><div class="hint">Wipe the frost</div><button class="open" aria-label="Open your fridge"></button></div>
+      <div class="card"><div class="no lab"><span>No. 06</span><span>${new Date(MY.stored).getFullYear()}–</span></div>
+      <div class="cz">你的冰箱</div><div class="ct">${esc(MY.name ? MY.name+'’s Fridge' : 'Your Fridge')}</div>
+      <div class="lab">Frost · 0 years</div><div class="bar"><i></i></div><div class="state lab"><span class="st">Frozen · −18°C</span></div>
+      <button class="lnk" style="margin-top:6px;align-self:flex-start">Change it</button></div>`;
+    const d = {k:'yours', start:YEAR, strength:.45, regrow:.002};
+    const st = { d, el, fr: el.querySelector('.fr'), cv: el.querySelector('canvas'), bar: el.querySelector('.bar i'), stl: el.querySelector('.st'), thawed:false, avg:1, last:0, dirty:true };
+    EX.yours = st; st.open = ()=> openBook(yoursBook()); wireFrost(st, null);
+    el.querySelector('.open').addEventListener('click', ()=> openBook(yoursBook()));
+    el.querySelector('.lnk').addEventListener('click', openBuilder);
+    el.addEventListener('pointerenter', ()=>{ hovered='yours'; mixHall(); });
+    el.addEventListener('pointerleave', ()=>{ if(hovered==='yours'){ hovered=null; mixHall(); } });
+  } else {
+    delete EX.yours;
+    el.innerHTML = `<div class="fr"><div class="empty"><div class="vzh">你的冰箱</div><button class="place">Build your own</button></div></div>
+      <div class="card"><div class="no lab"><span>No. 06</span><span>2026–</span></div><div class="cz">你的冰箱</div><div class="ct">Build your own fridge</div>
+      <div class="lab">Shape, colour, magnets, and what you keep inside</div></div>`;
+    el.querySelector('.place').addEventListener('click', openBuilder);
+  }
+  return el;
+}
+
+function yoursBook(f = MY, o = {}){
+  const S = SHAPES[f.shape];
+  const stored = new Date(f.stored);
+  const ds = stored.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const who = o.title || (f.name ? f.name+'’s Fridge' : 'Your Fridge');
+  const pages = [
+    {t:'title', dek:'Stored ' + ds + '.', intro: f.inside.length ? 'What this fridge keeps for the long term: ' + f.inside.map(x=>x.name||'something unnamed').join(', ') + '.' : 'Nothing has been put inside yet. Only the door has been filled.'},
+    {t:'html', html: `${hd('The surface · 冷藏 4°C','')}<p class="cap">The door as it was left: things for the short term.</p><div style="flex:1;position:relative;display:flex;justify-content:center"><div style="height:100%;aspect-ratio:${S.w}/${S.h};max-width:100%">${fridgeHTML(f,{fs:7})}</div></div>`},
+  ];
+  f.inside.forEach((it,i)=>{
+    const n = String(i+1).padStart(2,'0');
+    pages.push({t:'objp', n, name: it.name||'Untitled', year: it.year||String(stored.getFullYear()), img:null, src: it.img, credit: it.credit, kick: it.story ? it.story.split(/(?<=[.!?。！？])\s*/)[0] : '', q: ''});
+    pages.push({t:'objt', n, name: it.name||'Untitled', zh:'', year: it.year||String(stored.getFullYear()), ps: (it.story||'').split(/\n+/).filter(Boolean)});
+  });
+  pages.push({t:'end', line:'Kept in ' + stored.getFullYear() + '. Open it again when you need it.'});
+  const d = { k: o.k || 'yours', no: o.no || '06', vol: (o.vol || 'VOL. 06') + ' · '+stored.getFullYear(), years: String(stored.getFullYear()), zh: o.zh || '你的冰箱', zhs:['你的','冰箱'], dec: String(stored.getFullYear()), title: who,
+    w:S.w, h:S.h, kind:'single', start:YEAR,
+    cover:{ html:`<div class="ph" style="left:40%;top:11%;width:52%;height:78%;position:absolute"><div style="position:absolute;inset:0">${fridgeHTML(f,{fs:6})}</div></div>` },
+    pages: pages.map(p=> p.t==='objp' ? {...p, t:'objpx'} : p) };
+  return d;
+}
+// photo pages for your own things (user images are data: URLs)
+const _render = renderPage;
+renderPage = function(d,p,n,side){
+  if(p.t==='objpx'){
+    const ir = side==='l'?' ir':'';
+    return `<div class="pg${ir}">${hd(d.vol,'')}
+      <figure style="flex:1">${p.src?`<img src="${p.src}" alt="${esc(p.name)}" style="flex:1">`:`<div style="flex:1;background:#f1efea;display:flex;align-items:center;justify-content:center" class="l">No photo</div>`}</figure>
+      <div class="l" style="display:flex;justify-content:space-between;margin-top:.9em;border-top:.06em solid var(--ink);padding-top:.5em"><span>No. ${p.n} · ${esc(p.name)}</span><span>${esc(p.year)}</span></div>
+      ${p.kick?`<p class="cap" style="margin-top:.6em">${esc(p.kick)}</p>`:''}
+      ${p.credit?`<div class="l" style="margin-top:auto;font-size:.62em">Photo: ${esc(p.credit)}</div>`:''}
+      ${ft(String(n).padStart(2,'0'))}</div>`;
+  }
+  return _render(d,p,n,side);
+};
+
+/* builder */
+const bPrev = $('#bPrev');
+function openBuilder(){
+  draft = JSON.parse(JSON.stringify(MY || DEF()));
+  $('#builder').hidden=false; document.body.style.overflow='hidden';
+  $('#bName').value = draft.name || '';
+  renderShapes(); renderColors(); renderThings(); renderPreview();
+}
+function closeBuilder(){ $('#builder').hidden=true; document.body.style.overflow=''; }
+$('#bClose').addEventListener('click', closeBuilder);
+$('#yoursBtn').addEventListener('click', openBuilder);
+function renderShapes(){
+  $('#bShape').innerHTML = Object.keys(SHAPES).map(k=>`<button class="chip" aria-pressed="${draft.shape===k}" data-k="${k}">${k}</button>`).join('');
+  $('#bShape').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ draft.shape=b.dataset.k; renderShapes(); renderPreview(); }));
+}
+function renderColors(){
+  $('#bColor').innerHTML = COLORS.map(([n,c])=>`<button class="sw" aria-label="${n}" title="${n}" aria-pressed="${draft.color===c}" style="background:${c}" data-c="${c}"></button>`).join('');
+  $('#bColor').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ draft.color=b.dataset.c; renderColors(); renderPreview(); }));
+}
+let selMag = -1;
+function renderPreview(){
+  const S = SHAPES[draft.shape], r = bPrev.getBoundingClientRect();
+  const h = Math.max(200, Math.min(r.height-48, 640)), w = h*S.w/S.h;
+  bPrev.innerHTML = `<div id="mfWrap" style="width:${w}px;height:${h}px;position:relative">${fridgeHTML(draft,{edit:true, fs: Math.max(8, w/22)})}</div>`;
+  const wrap = $('#mfWrap');
+  wrap.querySelectorAll('.mag').forEach(el=>{
+    const i = +el.dataset.i; if(i===selMag) el.classList.add('sel');
+    let drag=null;
+    el.addEventListener('pointerdown', e=>{ if(e.target.classList.contains('x')) return; e.preventDefault(); el.setPointerCapture(e.pointerId); drag={x:e.clientX,y:e.clientY,moved:false}; });
+    el.addEventListener('pointermove', e=>{ if(!drag) return; const rr=wrap.getBoundingClientRect(); const m=draft.surface[i];
+      if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>3) drag.moved=true;
+      m.x = Math.max(0,Math.min(1,(e.clientX-rr.left)/rr.width)); m.y=Math.max(0,Math.min(1,(e.clientY-rr.top)/rr.height));
+      el.style.left=m.x*100+'%'; el.style.top=m.y*100+'%'; });
+    el.addEventListener('pointerup', ()=>{ if(drag && !drag.moved){ selMag = selMag===i ? -1 : i; renderPreview(); } drag=null; });
+    const x = el.querySelector('.x'); if(x) x.addEventListener('click', ev=>{ ev.stopPropagation(); draft.surface.splice(i,1); selMag=-1; renderPreview(); });
+  });
+}
+const rand = (a,b)=> a + Math.random()*(b-a);
+function addMag(m){ draft.surface.push(Object.assign({x:rand(.25,.75), y:rand(.15,.55), r:rand(-6,6)}, m)); selMag=-1; renderPreview(); }
+$('#bAddNote').addEventListener('click', ()=> addMag({type:'note', text: $('#bNote').value.trim() || 'Buy eggs. Call Mum on Sunday.'}));
+$('#bAddDot').addEventListener('click', ()=> addMag({type:'dot', c: ['#c8372d','#2f6db3','#e2b53b','#3f8f5b','#1d1b18'][Math.floor(Math.random()*5)], r:0}));
+$('#bAddTag').addEventListener('click', ()=> addMag({type:'tag', text: NOW.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase(), r:rand(-3,3)}));
+$('#bAddPhoto').addEventListener('change', async e=>{ const f=e.target.files[0]; if(!f) return; const src = await shrink(f, 420); addMag({type:'photo', src, s:34}); e.target.value=''; });
+function shrink(file, max){
+  return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const r=Math.min(1,max/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*r); c.height=Math.round(im.height*r); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.72)); }; im.onerror=rej; im.src=fr.result; }; fr.onerror=rej; fr.readAsDataURL(file); });
+}
+function renderThings(){
+  const box = $('#bThings');
+  box.innerHTML = draft.inside.map((t,i)=>`<div class="thing" data-i="${i}">
+    <div class="tr"><span class="lab">No. ${String(i+1).padStart(2,'0')} · Frozen</span><button class="lnk" data-del>Remove</button></div>
+    <div style="display:flex;gap:12px;align-items:center">${t.img?`<img src="${t.img}" alt="">`:`<div style="width:84px;height:64px;background:#f1efea" class="lab"></div>`}
+      <span class="chip file">${t.img?'Change photo':'Add a photo'}<input type="file" accept="image/*" data-img></span></div>
+    <div class="fld"><label for="tn${i}">What is it?</label><input id="tn${i}" data-f="name" maxlength="40" value="${esc(t.name)}" placeholder="My grandmother’s lace cloth"></div>
+    <div class="fld"><label for="ty${i}">Year</label><input id="ty${i}" data-f="year" maxlength="9" value="${esc(t.year)}" placeholder="2009" inputmode="numeric"></div>
+    <div class="fld"><label for="ts${i}">Why keep it?</label><textarea id="ts${i}" data-f="story" maxlength="700" placeholder="A few sentences. The first one becomes its caption.">${esc(t.story)}</textarea></div>
+  </div>`).join('');
+  box.querySelectorAll('.thing').forEach(el=>{
+    const i=+el.dataset.i;
+    el.querySelectorAll('[data-f]').forEach(inp=> inp.addEventListener('input', ()=>{ draft.inside[i][inp.dataset.f]=inp.value; }));
+    el.querySelector('[data-del]').addEventListener('click', ()=>{ draft.inside.splice(i,1); renderThings(); });
+    el.querySelector('[data-img]').addEventListener('change', async e=>{ const f=e.target.files[0]; if(!f) return; draft.inside[i].img = await shrink(f, 900); renderThings(); });
+  });
+  $('#bAddThing').disabled = draft.inside.length>=3;
+  $('#bAddThing').style.display = draft.inside.length>=3 ? 'none':'';
+}
+$('#bAddThing').addEventListener('click', ()=>{ if(draft.inside.length<3){ draft.inside.push({name:'',year:'',story:'',img:null}); renderThings(); } });
+$('#bName').addEventListener('input', e=>{ draft.name = e.target.value; });
+$('#bStore').addEventListener('click', ()=>{
+  draft.stored = draft.stored || new Date().toISOString();
+  MY = draft;
+  const ok = store.set('ms_myfridge', MY);
+  closeBuilder();
+  const old = row.querySelector('.ex.yours'); const nu = yoursExhibit(); row.replaceChild(nu, old);
+  sizeHall();
+  if(!ok) $('#bMsg').textContent = 'This browser would not save it, so it will be gone when you reload.';
+  setTimeout(()=> nu.scrollIntoView({behavior: reduced?'auto':'smooth', block:'center', inline:'center'}), 60);
+});
+addEventListener('resize', ()=>{ if(!$('#builder').hidden) renderPreview(); });
+
+/* ================= visitors' fridges (examples) ================= */
+const WM = n => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + n + '?width=900';
+const WMC = n => 'Wikimedia Commons, File:' + n.replace(/_/g,' ');
+const P = { broom:'Chinese_broom_and_sweeping_tool.jpg', bottle:'Supercooling_water_bottle_after_shaking.jpg', vest:'Warnweste_gelb.jpg',
+            gloves:'Leather_gloves_drying_in_the_Sun.jpg', thermos:'Thermos_flask_with_hot_water.jpg',
+            steth:'Littmann_Stethoscope.jpg', mask:'A_surgical_mask_(2017).jpg', noodles:'Instant_noodles.jpg', ice:'Freezer_ice_packs.jpg',
+            palette:'Oil_painting_palette.jpg', brushes:'Paintbrushes.jpg', paint:'Linseed_oil_paint..JPG', tape:'Paint_masking_tape.jpg' };
+const O = (key, n, name, zh, note, x, y, w, r=0) => ({ n, name, zh, note, img: WM(P[key]), credit: WMC(P[key]), x, y, w, r });
+const EXAMPLES = [
+  { id:'P1', zh:'环卫工人的冰箱', title:'A Street Sweeper’s Fridge',
+    intro:'Out before the first bus, home after lunch. The freezer works hardest in summer.',
+    f:{ shape:'1990s', color:'#e8702a', stored:'2026-12-01T05:00:00', name:'',
+      surface:[{type:'band',y:.58,h:.03,c:'#dfe3e6'},{type:'band',y:.7,h:.03,c:'#dfe3e6'},
+        {type:'stk',text:'环卫',bg:'#ffffff',fg:'#e8702a',d:26,x:.74,y:.12,r:6},{type:'tag',text:'Route 7',x:.3,y:.1,r:-3},
+        {type:'photo',src:WM(P.broom),s:42,x:.32,y:.26,r:-5},{type:'note',text:'Up at 4:00. Out at 4:30.',x:.68,y:.42,r:3},
+        {type:'note',text:'Freeze three bottles for tomorrow.',x:.38,y:.86,r:-2}] },
+    objects:[ O('bottle','01','A frozen bottle of water','冻住的矿泉水','Frozen overnight, it melts on the route and is cold water by noon.',.5,.18,.5),
+      O('gloves','02','Work gloves','劳保手套','A new pair every few weeks. The old ones dry on the balcony.',.3,.47,.42,-4),
+      O('thermos','03','Thermos of tea','保温杯','Hot tea in winter, the same flask carries ice water in summer.',.74,.47,.3,3),
+      O('vest','04','The reflective vest','反光背心','So the cars can see you in the dark.',.5,.68,.62),
+      O('broom','05','The bamboo broom','竹扫帚','Too long for any fridge, so it lies across the bottom shelf.',.5,.89,.9,-6) ] },
+  { id:'P2', zh:'医生的冰箱', title:'A Doctor’s Fridge',
+    intro:'A kitchen kept on hospital hours: food for after the night shift, and the tools that come home in a coat pocket.',
+    f:{ shape:'2000s', color:'#f3f2ee', stored:'2026-12-01T08:00:00', name:'',
+      surface:[{type:'ecg',y:.2,c:'#c8372d'},{type:'badge',title:'Dr. · 急诊科',sub:'Emergency',x:.3,y:.08,r:-3},
+        {type:'stk',text:'值班',bg:'#2f5f8a',fg:'#ffffff',d:22,x:.78,y:.36,r:-6},{type:'photo',src:WM(P.steth),s:42,x:.32,y:.42,r:-4},
+        {type:'note',text:'Night shift: Mon, Thu, Sat.',x:.7,y:.53,r:3},{type:'note',text:'Call home after the shift.',x:.4,y:.74,r:-2}] },
+    objects:[ O('steth','01','The stethoscope','听诊器','A graduation gift. At home it hangs on the fridge handle.',.5,.1,.62),
+      O('mask','02','A box of masks','口罩','Kept by the door, one for every day of the week.',.32,.31,.44,-3),
+      O('noodles','03','Noodles after a night shift','夜班后的泡面','Eaten standing at the counter at eight in the morning.',.72,.31,.36,4),
+      O('ice','04','Ice packs','冰袋','For sore shoulders after twelve hours on her feet.',.5,.9,.6) ] },
+  { id:'P3', zh:'艺术家的冰箱', title:'An Artist’s Fridge',
+    intro:'A studio fridge, half kitchen and half supply cupboard. Some of the paint is kept cold on purpose.',
+    f:{ shape:'1980s', color:'#ece6d8', stored:'2026-11-28T23:00:00', name:'',
+      surface:[{type:'drip',x:.18,h:.1,c:'#c8372d'},{type:'drip',x:.42,h:.16,c:'#2f6db3'},{type:'drip',x:.66,h:.07,c:'#e2b53b'},{type:'drip',x:.84,h:.12,c:'#1d1b18'},
+        {type:'splat',c:'#c8372d',x:.25,y:.38,d:14},{type:'splat',c:'#2f6db3',x:.74,y:.64,d:22},{type:'splat',c:'#e2b53b',x:.3,y:.82,d:14},
+        {type:'photo',src:IMG('10_postcards'),s:46,x:.6,y:.42,r:5},{type:'tape',x:.6,y:.31,r:-8},{type:'tag',text:'Wet paint',x:.3,y:.54,r:-4},
+        {type:'note',text:'Opening Friday, 7 p.m. Buy wine.',x:.5,y:.72,r:-3},{type:'chips',x:.5,y:.93,cs:['#c8372d','#e2b53b','#2f6db3','#3f8f5b','#1d1b18']}] },
+    objects:[ O('palette','01','Oil paint, frozen overnight','冻住的油画颜料','Wrapped in cling film and frozen, the colours stay wet for tomorrow.',.5,.15,.72),
+      O('brushes','02','Brushes','画笔','Washed every night in the kitchen sink.',.3,.43,.38,-3),
+      O('paint','03','Linseed oil and paint','亚麻籽油','Kept cool and out of the light.',.72,.43,.36,3),
+      O('tape','04','Masking tape','美纹纸胶带','For edges, labels, and holding postcards to the door.',.5,.66,.36) ] },
+];
+function exampleExhibit(e){
+  const el = document.createElement('div'); el.className='ex yours stored'; el.dataset.k=e.id;
+  el.innerHTML = `<span class="tagx">Composite</span><div class="fr" data-k="${e.id}"><div style="position:absolute;inset:0">${fridgeHTML(e.f,{fs:7})}</div>
+    <canvas aria-label="Frost on an example fridge. Drag to wipe it off, or press Enter." tabindex="0"></canvas><div class="hint">Wipe the frost</div><button class="open" aria-label="Open this fridge"></button></div>
+    <div class="card"><div class="no lab"><span>${e.id}</span><span>Stored 2026</span></div>
+    <div class="cz">${e.zh}</div><div class="ct">${esc(e.title)}</div>
+    <div class="lab">${e.objects.length} things inside</div><div class="bar"><i></i></div><div class="state lab"><span class="st">Frozen · −18°C</span></div></div>`;
+  const st = { d:{k:e.id, start:YEAR, strength:.4, regrow:.002}, el, fr: el.querySelector('.fr'), cv: el.querySelector('canvas'), bar: el.querySelector('.bar i'), stl: el.querySelector('.st'), thawed:false, avg:1, last:0, dirty:true };
+  st.open = ()=> openDisplay(e);
+  EX[e.id] = st; wireFrost(st, null);
+  el.querySelector('.open').addEventListener('click', st.open);
+  return el;
+}
+
+document.addEventListener('error', e=>{ const im=e.target; if(!(im instanceof HTMLImageElement) || im.dataset.failed) return;
+  im.dataset.failed='1'; im.removeAttribute('src'); im.style.background='#e4e1da'; im.style.minHeight='3em'; im.alt=''; }, true);
+
+/* the display: one page, the door swings open, tools on the shelves */
+const FREEZER = {'1980s':[0],'1990s':[0],'2000s':[1,2],'2010s':[2,3],'2020s':[0]};
+let D_CUR = null;
+function openDisplay(e){
+  D_CUR = e; const S = SHAPES[e.f.shape];
+  const comps = S.doors.map(([x,y,w,h],i)=>{ const fz = FREEZER[e.f.shape].includes(i);
+    const shelves = (!fz && h>.3) ? [1/3,2/3].map(t=>`<div class="shelf" style="top:${(y+h*t)*100}%"></div>`).join('') : '';
+    return `<div class="comp ${fz?'fz':'ch'}" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%"></div>${shelves}`; }).join('');
+  const objs = e.objects.map((o,i)=>`<button class="obj" data-i="${i}" style="left:${o.x*100}%;top:${o.y*100}%;width:${o.w*100}%;--r:${o.r}deg" aria-label="${esc(o.name)}"><img src="${o.img}" alt="${esc(o.name)}"><span class="num">${o.n}</span></button>`).join('');
+  $('#dStage').innerHTML = `<div class="dfr" id="dFr"><div class="dint">${comps}<div class="dlight"></div>${objs}</div><div class="ddoor" id="dDoor">${fridgeHTML(e.f,{fs:11})}<span class="hintd">Open the door</span></div></div>`;
+  $('#dPanel').innerHTML = `<div class="lab">Composite · ${e.id} · Stored ${new Date(e.f.stored).getFullYear()}</div>
+    <div><h2>${esc(e.title)}</h2><div class="dz">${e.zh}</div></div><p class="din">${esc(e.intro)}</p>
+    <ol class="dlist">${e.objects.map((o,i)=>`<li data-i="${i}"><button><span class="n">${o.n}</span><span class="t">${esc(o.name)}<i>${o.zh}</i></span><span class="d">${esc(o.note)}</span><span class="c">Photo: ${esc(o.credit)}</span></button></li>`).join('')}</ol>
+    <p class="lab" style="margin:0">A composite, written from common stories, not one real person.</p>`;
+  $('#dTitle').innerHTML = `${e.id} · <span class="zh">${e.zh}</span>`;
+  const disp = $('#disp'); disp.classList.remove('open');
+  $('#display').hidden = false; document.body.style.overflow='hidden';
+  sizeDisplay();
+  const pick = i => { document.querySelectorAll('#disp .obj').forEach(b=>b.classList.toggle('on', +b.dataset.i===i)); document.querySelectorAll('#dPanel li').forEach(l=>l.classList.toggle('on', +l.dataset.i===i)); };
+  document.querySelectorAll('#disp .obj').forEach(b=> b.addEventListener('click', ()=> pick(+b.dataset.i)));
+  document.querySelectorAll('#dPanel li button').forEach(b=> b.addEventListener('click', ()=> pick(+b.parentElement.dataset.i)));
+  $('#dDoor').addEventListener('click', ()=> disp.classList.add('open'));
+  setTimeout(()=> disp.classList.add('open'), reduced ? 0 : 500);
+  $('#dClose').focus({preventScroll:true});
+}
+function sizeDisplay(){ if(!D_CUR || $('#display').hidden) return; const S = SHAPES[D_CUR.f.shape], st = $('#dStage').getBoundingClientRect(), fr = $('#dFr'); if(!fr) return;
+  let h = st.height - 48, w = h*S.w/S.h; if(w > st.width - 48){ w = st.width - 48; h = w*S.h/S.w; } fr.style.width = w+'px'; fr.style.height = h+'px'; }
+function closeDisplay(){ const disp=$('#disp'); if(disp.classList.contains('open')){ disp.classList.remove('open'); setTimeout(()=>{ $('#display').hidden=true; document.body.style.overflow=''; }, reduced?0:900); } else { $('#display').hidden=true; document.body.style.overflow=''; } }
+$('#dClose').addEventListener('click', closeDisplay);
+addEventListener('keydown', ev=>{ if(ev.key==='Escape' && !$('#display').hidden) closeDisplay(); });
+addEventListener('resize', sizeDisplay);
+
+/* deep links: the QR code on each book's back cover opens #1980s … #2020s */
+function arrive(){
+  const k = decodeURIComponent(location.hash.slice(1));
+  const st = EX[k]; if(!st || !D.some(d=>d.k===k)) return;
+  const d = D.find(x=>x.k===k);
+  /* the reader scanned this book's code: skip the frost and go straight to its door */
+  if(!st.thawed) thaw(st);
+  st.el.scrollIntoView({behavior:'auto', block:'center', inline:'center'});
+  if(readerOpen && B && B.d.k===k) return;
+  openBook(d);
+}
+addEventListener('hashchange', arrive);
+document.querySelectorAll('.index a').forEach(a=> a.addEventListener('click', e=>{ if(location.hash===a.getAttribute('href')){ e.preventDefault(); arrive(); } }));
+
+/* ================= start ================= */
+buildHall();
+setTimeout(arrive, 300);
+requestAnimationFrame(frame);
+document.fonts && document.fonts.ready.then(()=>{ if(readerOpen) fitDecades(); });
+</script>
+
+</body>
+</html>
