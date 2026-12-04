@@ -158,7 +158,29 @@ button{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;padding-block:64px 0;max-width:1080px;margin-top:40px}
 .app h2{font-size:28px;font-weight:400;line-height:1.15;margin:8px 0 0}
 .app p{margin:0 0 12px;max-width:36em}
-.app .soon{display:inline-flex;gap:10px;align-items:center;margin-top:8px;border:1px solid var(--rule);padding:8px 12px}
+.app .soon{display:inline-flex;gap:10px;align-items:center;margin-top:8px;border:1px solid var(--ink);padding:10px 14px;background:none;cursor:pointer;color:var(--ink)}
+.app .soon{position:relative;overflow:hidden;transition:background .3s,color .3s}
+.app .soon .sw1,.app .soon .sw2{transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .35s}
+.app .soon .sw2{position:absolute;left:31px;right:14px;text-align:center;top:50%;transform:translateY(60%);opacity:0;white-space:nowrap}
+.app .soon:hover,.app .soon:focus-visible,.app .soon.on{background:var(--ink);color:var(--paper)}
+.app .soon:hover .sw1,.app .soon:focus-visible .sw1,.app .soon.on .sw1{transform:translateY(-120%);opacity:0}
+.app .soon:hover .sw2,.app .soon:focus-visible .sw2,.app .soon.on .sw2{transform:translateY(-50%);opacity:1}
+.app .soon .dotg{width:7px;height:7px;border-radius:50%;background:#6fae7c;box-shadow:0 0 0 3px rgba(111,174,124,.25);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(111,174,124,0)}}
+/* ---------- focus: one fridge, big, after scanning its code ---------- */
+body.focus main>*:not(#hall){display:none}
+body.focus .gridhead{display:none}
+body.focus .row{display:block!important;border:0}
+body.focus .ex{display:none}
+body.focus .ex.focused{display:flex;border:0;padding:20px 0 28px;min-height:calc(100svh - 64px);justify-content:center}
+body.focus .ex.focused::after{display:none}
+body.focus .ex.focused .card{max-width:min(360px,100%);height:auto;align-self:center;text-align:center;align-items:center}
+body.focus .ex.focused .card .no{width:100%}
+body.focus .ex.focused .bar{width:100%}
+.focusnote{display:none}
+body.focus .focusnote{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.fr .hint.big{font-size:12px;padding:6px 10px}
+
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px 40px;border-top:1px solid var(--rule)}
 
 /* ---------- reader (the book) ---------- */
@@ -223,6 +245,25 @@ button{font:inherit;color:inherit}
 .clip{position:absolute;inset:0;overflow:hidden}
 .clip>.full2{position:absolute;top:0;height:100%}
 .lbox{position:absolute;background:rgba(244,240,232,.94);padding:.9em .8em;display:flex;flex-direction:column;align-items:center}
+/* the decade behind the book */
+#reader{background:#e9e6df}
+#reader>*:not(.rbg){position:relative;z-index:1}
+#reader .rbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#reader .rbg img{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;filter:saturate(.85) contrast(.95);opacity:0;transition:opacity 1.2s ease, transform 8s ease;transform:scale(1.04)}
+#reader .rbg.on img{opacity:1;transform:scale(1)}
+#reader .rbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(243,242,238,.15) 0%, rgba(243,242,238,.42) 70%), linear-gradient(rgba(243,242,238,.25), rgba(243,242,238,0) 25%, rgba(243,242,238,0) 75%, rgba(243,242,238,.35))}
+#reader .rbar .tbtn,#reader #rTitle,#reader #rPos{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#reader #rTitle,#reader #rPos{padding:6px 10px;color:var(--ink)}
+#reader #rPos{flex:0 1 auto;margin:0 auto}
+#reader #rPos:empty{display:none}
+#reader .bgcap{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:1;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.86);padding:4px 8px;max-width:60%}
+#reader .songcap{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:2;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.9);padding:5px 9px;text-decoration:none;display:flex;gap:8px;align-items:center;max-width:70%}
+#reader .songcap:hover{background:var(--ink);color:var(--paper)}
+#reader .songcap .zh{text-transform:none;letter-spacing:.06em;font-size:12px}
+#reader .songcap i{font-style:normal;opacity:.7}
+@media (max-width:700px){ #reader .bgcap{display:none} #reader .songcap{left:16px;right:auto;max-width:calc(100% - 32px);top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;white-space:nowrap} #reader .songcap .art{display:none} }
+#reader .book .face{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+#reader .book{filter:drop-shadow(0 22px 30px rgba(0,0,0,.35))}
 .reader-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);pointer-events:none;transition:opacity .6s;background:rgba(255,255,255,.8);padding:4px 8px}
 
 /* ---------- builder ---------- */
@@ -286,10 +327,10 @@ button{font:inherit;color:inherit}
   .leaf,.book,.fr canvas{transition-duration:.01s!important}
 }
 </style>
-
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
+
 <header class="top wrap">
   <div class="lab">Memory Storage · <span class="zh">冷藏记忆</span> · A hall of fridges</div>
   <div class="acts">
@@ -338,7 +379,7 @@ button{font:inherit;color:inherit}
     <div>
       <p>This hall is the inside of the fridge: long-term memory, frozen and kept. The surface lives on your phone. Magnets is a fridge door for the short term: a note, a photo, a list or a sticker, held up for now.</p>
       <p>Tap anything on the door to change it, or add something new.</p>
-      <div class="soon lab">Magnets app · in progress · 2026</div>
+      <button class="soon lab" id="magBtn" type="button" aria-describedby="magTip"><span class="dotg" aria-hidden="true"></span><span class="sw1">Magnets app · in progress · 2026</span><span class="sw2" id="magTip">Coming soon · <span class="zh">即将上线</span></span></button>
     </div>
   </section>
 
@@ -351,6 +392,7 @@ button{font:inherit;color:inherit}
       <p>Direct links to each fridge: #1980s, #1990s, #2000s, #2010s, #2020s, printed as QR codes on the back covers.</p></div>
     <div><h3>Credits</h3>
       <p>Design, writing and research: Bowen Chu. Core 3 Studio, Parsons School of Design, 2026. Critic: Erik Freer.</p>
+      <p>Songs, as 30-second previews from Apple Music: 甜蜜蜜, Teresa Teng (1979); 吻别, Jacky Cheung (1993); 北京欢迎你, Beijing 2008 Olympic songs (2008); 稻香, Jay Chou (2008); 唯一, G.E.M. (2023).</p>
       <p>Photographs are credited image by image in the colophon of each book. Photographs in the three work fridges are from Wikimedia Commons, credited on each page.</p></div>
   </section>
   <footer class="foot wrap">
@@ -361,6 +403,9 @@ button{font:inherit;color:inherit}
 
 <!-- the book -->
 <div class="overlay" id="reader" hidden role="dialog" aria-modal="true" aria-label="Open fridge">
+  <div class="rbg" id="rBg" aria-hidden="true"><img alt=""></div>
+  <div class="bgcap" id="rBgCap" hidden></div>
+  <a class="songcap" id="rSong" hidden target="_blank" rel="noopener"></a>
   <div class="rbar wrap">
     <span class="lab" id="rTitle"></span>
     <button class="tbtn" id="rClose">Close the door ✕</button>
@@ -616,6 +661,18 @@ const NOW = new Date();
 const YEAR = NOW.getFullYear();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ================= songs: Apple Music 30-second previews, one per decade ================= */
+const SONGS = {
+  '1980s':{id:1821474701, t:'甜蜜蜜', a:'邓丽君 Teresa Teng', y:1979, p:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/26/47/a926475b-e3a5-2448-a8a0-9daaf7ed654b/mzaf_7070449987648503202.plus.aac.p.m4a', u:'https://music.apple.com/ca/album/%E7%94%9C%E8%9C%9C%E8%9C%9C/1821474658?i=1821474701'},
+  '1990s':{id:1443431915, t:'吻别', a:'张学友 Jacky Cheung', y:1993, p:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/db/ce/12dbce07-47bc-dc49-05d7-eab7e057af57/mzaf_3837636671161943771.plus.aac.p.m4a', u:'https://music.apple.com/ca/album/%E5%90%BB%E5%88%A5/1443431909?i=1443431915'},
+  '2000s':{id:1860200519, t:'北京欢迎你', a:'北京2008年奥运会歌曲', y:2008, p:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/cf/56/efcf56da-0857-a0b9-2eff-52b1bd2f7b4a/mzaf_14749500793818058855.plus.aac.p.m4a', u:'https://music.apple.com/ca/album/%E5%8C%97%E4%BA%AC%E6%AC%A2%E8%BF%8E%E4%BD%A0/1860200182?i=1860200519'},
+  '2010s':{id:1721460924, t:'稻香', a:'周杰伦 Jay Chou', y:2008, p:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/c2/3e/66c23e69-9388-ccf9-f04d-d81cc3a7e510/mzaf_17533062306115009421.plus.aac.p.m4a', u:'https://music.apple.com/ca/album/rice-field/1721460694?i=1721460924'},
+  '2020s':{id:1708352212, t:'唯一', a:'邓紫棋 G.E.M.', y:2023, p:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/b3/a0/82b3a04d-5d93-5a18-4059-e3dc4183a710/mzaf_18296287062159357091.plus.aac.p.m4a', u:'https://music.apple.com/ca/album/only-one/1708352106?i=1708352212'},
+};
+/* refresh the preview links from Apple (they can change); the links above are the fallback */
+(function(){ try{ const cb='__songs'+Date.now(); window[cb]=j=>{ for(const r of (j&&j.results)||[]){ for(const k in SONGS) if(SONGS[k].id===r.trackId && r.previewUrl) SONGS[k].p=r.previewUrl; } delete window[cb]; };
+  const sc=document.createElement('script'); sc.src='https://itunes.apple.com/lookup?country=ca&callback='+cb+'&id='+Object.values(SONGS).map(x=>x.id).join(','); sc.onerror=()=>{}; document.head.appendChild(sc); }catch(e){} })();
+
 /* ================= sound: every decade is synthesised, then muffled by its frost ================= */
 const Sound = {
   ac:null, on:false, master:null, ch:{},
@@ -630,7 +687,7 @@ const Sound = {
     this.ac.resume(); this.on = true;
     this.master.gain.setTargetAtTime(.55, this.ac.currentTime, .4);
   },
-  stop(){ if(!this.ac) return; this.on=false; this.master.gain.setTargetAtTime(0, this.ac.currentTime, .2); },
+  stop(){ if(!this.ac) return; this.on=false; this.master.gain.setTargetAtTime(0, this.ac.currentTime, .2); for(const k in this.ch){ const c=this.ch[k]; if(c.el && !c.el.paused) c.el.pause(); } },
   makeChannel(k){
     const ac=this.ac, vol=ac.createGain(), filt=ac.createBiquadFilter(), bus=ac.createGain();
     filt.type='lowpass'; filt.frequency.value=260; filt.Q.value=.7; vol.gain.value=0;
@@ -648,13 +705,28 @@ const Sound = {
     if(D.some(d=>d.k===k)) fetch('sounds/'+k+'.mp3').then(r=> r.ok ? r.arrayBuffer() : Promise.reject())
       .then(b=> new Promise((res,rej)=> ac.decodeAudioData(b,res,rej)))
       .then(buf=>{ const src=ac.createBufferSource(); src.buffer=buf; src.loop=true; const g=ac.createGain(); g.gain.value=.9; src.connect(g); g.connect(bus); src.start(); this.ch[k].recorded=true; })
-      .catch(()=>{});
+      .catch(()=> this.song(k));
+  },
+  /* the decade's song: decoded into the frost filter when Apple allows it, otherwise a plain audio element */
+  song(k){
+    const S=SONGS[k], c=this.ch[k], ac=this.ac; if(!S || c.recorded) return;
+    setTimeout(()=>{
+      fetch(S.p,{mode:'cors'}).then(r=> r.ok ? r.arrayBuffer() : Promise.reject())
+        .then(b=> new Promise((res,rej)=> ac.decodeAudioData(b,res,rej)))
+        .then(buf=>{ const src=ac.createBufferSource(); src.buffer=buf; src.loop=true; const g=ac.createGain(); g.gain.value=1.1; src.connect(g); g.connect(c.bus); src.start(); c.recorded=true; })
+        .catch(()=>{ const el=new Audio(); el.src=S.p; el.loop=true; el.preload='auto'; el.volume=0; c.el=el; c.recorded=true; c.elLevel=0; });
+    }, 400);
   },
   set(k, level, clear){
     const c=this.ch[k]; if(!c) return; const t=this.ac.currentTime;
     c.target = level;
     c.vol.gain.setTargetAtTime(level, t, .35);
     c.filt.frequency.setTargetAtTime(240 + 9000*Math.pow(clear,2.2), t, .25);
+    if(c.el){ /* no filter possible here: frost keeps it quiet, thawing lets it through */
+      const v = this.on ? Math.min(1, level*(.06 + .94*Math.pow(clear,1.6))) : 0; c.elLevel=v;
+      try{ c.el.volume = v; }catch(e){}
+      if(v>.03 && c.el.paused) c.el.play().catch(()=>{}); else if(v<=.03 && !c.el.paused) c.el.pause();
+    }
   },
   tick(){
     if(!this.on) return;
@@ -806,7 +878,7 @@ function wireFrost(st, img){
   const stamp = (x,y)=>{
     const g = st.mask.getContext('2d'), r = Math.max(16, st.w*.17);
     g.globalCompositeOperation='destination-out';
-    const gr = g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(0,0,0,'+st.d.strength+')'); gr.addColorStop(1,'rgba(0,0,0,0)');
+    const gr = g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(0,0,0,'+Math.min(.5,st.d.strength*(focusK===st.d.k?1.8:1))+')'); gr.addColorStop(1,'rgba(0,0,0,0)');
     g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); g.globalCompositeOperation='source-over';
     st.dirty = true;
   };
@@ -868,6 +940,7 @@ function thaw(st){
   s.innerHTML = '<button>Open the door</button>';
   s.querySelector('button').addEventListener('click', ()=> st.open ? st.open() : openBook(st.d));
   mixHall();
+  if(focusK && st.d.k===focusK) setTimeout(()=>{ if(!readerOpen) openBook(st.d); }, reduced?0:900);
 }
 function mixHall(){
   if(!Sound.ac) return;
@@ -886,16 +959,42 @@ function sizeHall(){
   const W=row.clientWidth, cols = W>=900 ? 3 : (W>=540 ? 2 : 1);
   row.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
   const pad = W < 760 ? 32 : 48, cellW = W/cols - pad;
-  const ppi = Math.min(cellW*0.5/3.94, Math.min(window.innerHeight*0.48, 420)/7.78);
+  /* on a phone the fridges are as big as the screen allows, so a finger can wipe them */
+  const ppi = cols===1 ? Math.min(cellW*0.84/3.94, window.innerHeight*0.66/7.78)
+                       : Math.min(cellW*0.5/3.94, Math.min(window.innerHeight*0.48, 420)/7.78);
   const stageH = 7.78*ppi;
   exs.forEach(ex=>{ const k=ex.dataset.k, d=D.find(x=>x.k===k), e=EXAMPLES.find(x=>x.id===k);
     const S = d ? d : e ? SHAPES[e.f.shape] : SHAPES[(MY||{shape:'1990s'}).shape];
-    const fr=ex.querySelector('.fr'); fr.style.width=(S.w*ppi)+'px'; fr.style.height=(S.h*ppi)+'px'; fr.style.marginTop=(stageH - S.h*ppi)+'px'; });
+    const fr=ex.querySelector('.fr');
+    if(focusK && k===focusK){ /* the one fridge you scanned, filling the screen */
+      const f = Math.min((innerWidth-48)/S.w, (innerHeight*0.7)/S.h);
+      fr.style.width=(S.w*f)+'px'; fr.style.height=(S.h*f)+'px'; fr.style.marginTop='0px'; return; }
+    fr.style.width=(S.w*ppi)+'px'; fr.style.height=(S.h*ppi)+'px'; fr.style.marginTop=(stageH - S.h*ppi)+'px'; });
   requestAnimationFrame(()=>{ for(const k in EX) EX[k].setup && EX[k].setup(); });
 }
 let rz; addEventListener('resize', ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ sizeHall(); if(readerOpen) layoutBook(true); }, 120); });
 
 /* ================= the book ================= */
+/* behind each opened book: people and places of that decade */
+const BG = {
+  '1980s':['bg_1980s','1980s · Standing beside the new fridge','50% 18%'],
+  '1990s':['90_street','1990s · A shopping street, bicycles and new signs'],
+  '2000s':['00_home','2000s · A living room, the red fridge by the wall'],
+  '2010s':['bg_2010s','2010s · A French-door fridge covered in postcards and tickets','50% 30%'],
+  '2020s':['bg_2020s','2020s · A built-in fridge, magnets and a record on the door'],
+};
+function setBg(d){
+  const bg=$('#rBg'), im=bg.querySelector('img'), cap=$('#rBgCap'), b=BG[d.k];
+  bg.classList.remove('on');
+  if(!b){ im.removeAttribute('src'); cap.hidden=true; return; }
+  im.onload=()=>requestAnimationFrame(()=>bg.classList.add('on'));
+  im.style.objectPosition=b[2]||'50% 50%'; im.src=IMG(b[0]); cap.textContent=b[1]; cap.hidden=false;
+}
+function setSong(d){
+  const a=$('#rSong'), S=SONGS[d.k]; if(!S){ a.hidden=true; return; }
+  a.href=S.u; a.innerHTML=`<span aria-hidden="true">♪</span><span class="zh">${esc(S.t)}</span><span class="art">${esc(S.a)} · ${S.y}</span><i>Apple Music ↗</i>`;
+  a.setAttribute('aria-label', `Song: ${S.t}, ${S.a}, ${S.y}. Listen on Apple Music`); a.hidden=false;
+}
 let readerOpen = false, B = null;
 const reader=$('#reader'), bookEl=$('#book'), stage=$('#stage');
 
@@ -1018,6 +1117,8 @@ function openBook(d){
     base.addEventListener('click', prev);
   }
   $('#rTitle').innerHTML = `${esc(d.vol)} · <span class="zh">${esc(d.zh)}</span>`;
+  setBg(d); setSong(d);
+  if(!Sound.on && SONGS[d.k]) setSound(true);
   reader.hidden = false; readerOpen = true; document.body.style.overflow='hidden';
   $('#rHint').style.opacity = 1;
   layoutBook(false);
@@ -1029,7 +1130,7 @@ function closeBook(){
   if(B && B.k>0){ B.k=0; B.step=0; applyLeaves(); camera(); setTimeout(()=>{ hideReader(); }, reduced?0:1100); }
   else hideReader();
 }
-function hideReader(){ reader.hidden=true; readerOpen=false; document.body.style.overflow=''; mixHall(); }
+function hideReader(){ reader.hidden=true; readerOpen=false; document.body.style.overflow=''; mixHall(); if(focusK) leaveFocus(); }
 
 function layoutBook(keep){
   const sr = stage.getBoundingClientRect();
@@ -1406,14 +1507,36 @@ function arrive(){
   const k = decodeURIComponent(location.hash.slice(1));
   const st = EX[k]; if(!st || !D.some(d=>d.k===k)) return;
   const d = D.find(x=>x.k===k);
-  /* the reader scanned this book's code: skip the frost and go straight to its door */
-  if(!st.thawed) thaw(st);
-  st.el.scrollIntoView({behavior:'auto', block:'center', inline:'center'});
   if(readerOpen && B && B.d.k===k) return;
-  openBook(d);
+  if(readerOpen) hideReader();
+  /* the reader scanned this book's code: show its fridge alone and big; wiping it opens the book */
+  if(st.thawed){ openBook(d); return; }
+  enterFocus(k);
+}
+let focusK = null;
+function enterFocus(k){
+  if(focusK && focusK!==k) leaveFocus(true);
+  focusK = k; const st = EX[k];
+  document.body.classList.add('focus'); st.el.classList.add('focused');
+  let n = st.el.querySelector('.focusnote');
+  if(!n){ n=document.createElement('div'); n.className='focusnote';
+    n.innerHTML='<span class="lab">Rub the frost away with your finger. The door opens when the ice is gone.</span><button class="tbtn">See the whole hall</button>';
+    n.querySelector('button').addEventListener('click', ()=>{ leaveFocus(); history.replaceState(null,'',location.pathname+location.search); });
+    st.el.querySelector('.card').appendChild(n); }
+  st.fr.querySelector('.hint').classList.add('big');
+  sizeHall(); scrollTo(0,0);
+}
+function leaveFocus(quiet){
+  if(!focusK) return; const st=EX[focusK];
+  st.el.classList.remove('focused'); document.body.classList.remove('focus'); st.fr.querySelector('.hint').classList.remove('big');
+  focusK = null; sizeHall();
+  if(!quiet) requestAnimationFrame(()=> st.el.scrollIntoView({block:'center'}));
 }
 addEventListener('hashchange', arrive);
 document.querySelectorAll('.index a').forEach(a=> a.addEventListener('click', e=>{ if(location.hash===a.getAttribute('href')){ e.preventDefault(); arrive(); } }));
+
+/* Magnets: only a hover state (a tap does the same on a phone) */
+$('#magBtn').addEventListener('click', e=> e.currentTarget.classList.toggle('on'));
 
 /* ================= start ================= */
 buildHall();
